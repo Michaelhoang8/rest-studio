@@ -31,4 +31,4 @@ The download bridge initially did not emit a download event for an anchor-only d
 
 ## Scope
 
-The [peer review](../evidence/independent-review.json) is an independent source review, not another execution of the owner's tests. Hosted Chromium CI is authored and will run on publication; its result must be read from the actual GitHub run. Local process-crash recovery is not a claim about physical disk failure, production deployment, multiuser security or universal accessibility conformance.
+The [peer review](../evidence/independent-review.json) is an independent source review, not another execution of the owner's tests. Hosted [run 46320787587](https://github.com/Michaelhoang8/rest-studio/actions/runs/46320787587) passed Windows, Linux and Chromium on implementation commit `4cbaef8`. The [actual browser result](../evidence/ci/browser-ci.json), [downloaded CI publication](../evidence/ci/ci-publication.json) and [run record](../evidence/ci/run.json) are retained. Local process-crash recovery is not a claim about physical disk failure, production deployment, multiuser security or universal accessibility conformance.

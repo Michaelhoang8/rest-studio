@@ -34,7 +34,7 @@ Local verification passes **26 Node tests and 34 Python tests**. The tests exerc
 
 The [independent Python reconciliation](evidence/independent-reference.json) checks all 80 requested source responses, 64 image files, 640 projected metadata fields, three actual publication records and three retry fingerprints. The [retained lifecycle](evidence/lifecycle.json) clearly labels its authored captions and failure/retry exercises as controlled fixtures. Mutation tests challenge the verifier with altered rights, metadata, hashes and revision semantics.
 
-The [CI workflow](.github/workflows/test.yml) runs Windows/Linux API and source checks, plus a real hosted Chromium edit/publish/download/conflict workflow. Hosted execution status is reported by GitHub; local tests do not stand in for a hosted browser run.
+The [CI workflow](.github/workflows/test.yml) runs Windows/Linux API and source checks, plus a real hosted Chromium edit/publish/download/conflict workflow. [Hosted run 46320787587](https://github.com/Michaelhoang8/rest-studio/actions/runs/46320787587) passed all three jobs on implementation commit `4cbaef8`; its [browser result](evidence/ci/browser-ci.json) and [run record](evidence/ci/run.json) are retained.
 
 The [actual browser session](evidence/browser-session.json) added a seventh object, published two versions, retained a stale tab's rejected draft, restored publication 1 as publication 3, and replayed that restoration without another history row. Both native downloads match SQLite and the frozen source: [publication 2 proof](evidence/browser-download-2-verification.json) and [publication 3 proof](evidence/browser-download-verification.json). [Capture hashes and dimensions](docs/screenshots/manifest.json) identify all 12 images below.
 

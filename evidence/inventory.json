@@ -23,8 +23,8 @@
     },
     {
       "file": "README.md",
-      "bytes": 5859,
-      "sha256": "9523d0d765c9cecfbf3cd26e73a3f6c6f6fcfac313c93656f42ad0896163d053"
+      "bytes": 6015,
+      "sha256": "25542b320e9f98c36739544922eb0443fce422d5db872caf2a388d9df00f2054"
     },
     {
       "file": "check_js.py",
@@ -58,8 +58,8 @@
     },
     {
       "file": "docs/VALIDATION.md",
-      "bytes": 4786,
-      "sha256": "fc5f41c4a6338495a42226e959f4e22e02ad53f15b164ff0a0ea0b1cab2f8a64"
+      "bytes": 5022,
+      "sha256": "321b0725eacf42db8c8558952b423c5e1dc5e7eec6c0982ec93271dc1ee10d0a"
     },
     {
       "file": "docs/app.png",
@@ -180,6 +180,21 @@
       "file": "evidence/browser-session.json",
       "bytes": 1885,
       "sha256": "ac9db4e1d81967ef012483e7509d3dcf2e6f909d21dbf487b3157ac52bb72736"
+    },
+    {
+      "file": "evidence/ci/browser-ci.json",
+      "bytes": 394,
+      "sha256": "bdeb877b6b22a18823cc21985fca85d1c47bb6b8069eb0db1d898e7271c81ea2"
+    },
+    {
+      "file": "evidence/ci/ci-publication.json",
+      "bytes": 1009,
+      "sha256": "f1ed1aac4b2378c5833384356542a686fd89f7037bfc62b63be9660271b57817"
+    },
+    {
+      "file": "evidence/ci/run.json",
+      "bytes": 9802,
+      "sha256": "32e9310f2fea766b3772fc6c3e6fa5f2bccb6772891d6d59d730be54f6200615"
     },
     {
       "file": "evidence/independent-reference.json",
