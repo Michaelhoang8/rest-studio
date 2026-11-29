@@ -1,0 +1,126 @@
+{
+  "verified_at": "2026-11-29T22:49:46.212121+00:00",
+  "platform": "win32",
+  "python": "3.13.17",
+  "node": "v24.20.0",
+  "checks": [
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "returncode": 0,
+      "seconds": 1.913,
+      "transcript_sha256": "e697267ef75c1abbdbf712ab3e2227d81d62062f8b37428d8298e85ac2437304",
+      "output_tail": "npm notice run rest-studio@2.0.0 build\nnpm notice run tsc --noEmit && vite build\nvite v7.3.8 building client environment for production...\ntransforming...\n\u2713 28 modules transformed.\nrendering chunks...\ncomputing gzip size...\n../dist/index.html                   0.47 kB \u2502 gzip:  0.31 kB\n../dist/assets/index-MH-6xTgQ.css   12.09 kB \u2502 gzip:  3.20 kB\n../dist/assets/index--DvHbRJ1.js   210.34 kB \u2502 gzip: 65.80 kB\n\u2713 built in 550ms\n"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "returncode": 0,
+      "seconds": 1.374,
+      "transcript_sha256": "24e6ffb13f98ccfe38825e451823de4b09c14eab96f65a46a5337f338ccdaf3e",
+      "output_tail": "ered by SQLite; retry commits once (77.851ms)\n\u2714 No-op save is stable; source snapshot cannot be substituted for existing database (10.9015ms)\n\u2714 Corrupt retained metadata fails closed before serving (78.6353ms)\n\u2714 request collections reconstruct list filters and every supported operation (2.3683ms)\n\u2714 collection import rejects external paths, credentials, incompatible methods, and malformed filters (1.5643ms)\n\u2714 collection import is atomic, bounded, and does not trust historical response metadata (0.3459ms)\n\u2714 REST transport returns the complete response including HTTP errors without retry (1.8541ms)\n\u2714 REST deadline remains active while the response body is stalled (1.3445ms)\n\u2714 REST cancellation aborts in flight and avoids starting pre-cancelled requests (1.7266ms)\n\u2714 REST recovery distinguishes read failures from uncertain writes (1.0984ms)\n\u2714 local text import preserves Unicode and strips the UTF-8 BOM (0.8541ms)\n\u2714 local import rejects oversized files before reading and checks actual bytes (0.6379ms)\n\u2714 local import reports empty, invalid encoding, and unavailable files clearly (0.2767ms)\n\u2139 tests 26\n\u2139 suites 0\n\u2139 pass 26\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 1005.9358\n"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/export_reference.mjs"
+      ],
+      "returncode": 0,
+      "seconds": 0.084,
+      "transcript_sha256": "b716e8304c68955454491c1b43479d131713c233d6cdbdd43d4bb9c46547391f",
+      "output_tail": "Retained actual 3-publication / 3-draft / 3-idempotency-record workflow\n"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify_reference.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.146,
+      "transcript_sha256": "589a37b5b7b99b7efdc2227356c1c4e14113860780a957b2578472f38f0a02f7",
+      "output_tail": "{\"source_hash\": \"333cbae1991a3bf4678f97b42e5cb80651d08656251fe2424b24c3806aecdcfe\", \"requested_records\": 80, \"eligible_records\": 64, \"excluded_records\": 16, \"unchanged_jpeg_bytes\": 6366844, \"projected_metadata_fields_per_record\": 10, \"workflow\": {\"drafts\": 3, \"publications\": 3, \"idempotency_records\": 3, \"final_workspace_version\": 6}, \"scope\": \"Independent Python source/hash/image eligibility, catalogue projection, immutable publication and idempotency fingerprint reconciliation. The Node implementation is not imported.\"}\r\n"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 3.089,
+      "transcript_sha256": "36b6acbf1d60c3993a51db0dd2634dd5562169f8665807b37a15d2bf7ea6101e",
+      "output_tail": "\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/data/clean HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/data/sales HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/ml/train HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/ml/search HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/ml/evaluate HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/security/logs HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/security/headers HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/security/secrets HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/devops/manifest HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/devops/pipeline HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/devops/reliability HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/tickets HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/products HTTP/1.1\" 404 -\r\n127.0.0.1 - - [29/Nov/2026 16:49:45] \"POST /api/experiments HTTP/1.1\" 404 -\r\nok\r\n\r\n----------------------------------------------------------------------\r\nRan 34 tests in 2.877s\r\n\r\nOK\r\n"
+    },
+    {
+      "command": [
+        "python",
+        "check_js.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.349,
+      "transcript_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_tail": ""
+    }
+  ],
+  "source_hash_policy": "UTF-8 authored source bytes with CRLF normalized to LF; upstream museum/font bytes separately checked without normalization",
+  "source_sha256": {
+    "server/contracts.js": "830817e8795a650bce18e7ff7808f5c3016c7ccae613abf999ce8b6e32feb090",
+    "server/http.js": "1946715abfed3d3c32f5ca751ff2ff59173a38282d4d6f868a76e380e65cdcf0",
+    "server/legacy.js": "49eb8133fb3c4c61bdb84426609840d380c1969f3adbdd7a23b0182ef3dbf24f",
+    "server/main.js": "fa190b1750393b37c7705d69e4059ba8d9f608d5c6f0049eb2f8344665bcddb1",
+    "server/source.js": "46a5ca95eb445a2221e772f3b4534f5a12d7c257de8ecf6bd5a6fce951da8dcf",
+    "server/store.js": "dc94027b9eaa07de9c89e5e3e3c46dc484dbe4a05a6fb44e3924fcebb3569f67",
+    "web/index.html": "cb80429f6768633d2d2357eb30c8d8177795c6f1d4264937d1d76d370fba6b3f",
+    "web/main.tsx": "6b3a845f0832561517e25cbba58619bcc737c4c19e44020aa3a9e9d7987be1d4",
+    "web/style.css": "cc70c1c2684b4288b05c25d6aec9088e876035e602ed93eaf0f2563f64347aa0",
+    "scripts/acquire.py": "6178044f706b476ea52e890d79e69901dacc6a8e19980666e47f45026b297b32",
+    "scripts/browser_checks.py": "c25b2248b4ea0f1dbbe338e7c1a34d158254ca78f287e39daf316678a010208b",
+    "scripts/export_reference.mjs": "df5b6d216c34386f5c581a89e59a25af74b32972fecb0d47c031d6b14822a5b5",
+    "scripts/finalize.py": "8b7a6109320aacfc2aabb6fcffaeb2feb46725a60a0eb3081e4d48381986b5ba",
+    "scripts/legacy_service.py": "7b0d52a0a094222f47aaaba47872a6383ee9b1c7856df5e53685d6c0efd94a59",
+    "scripts/validate.py": "96745c5ffc65eaad059392effe3cb29830b223e71b90817d8e902472661f5b5a",
+    "scripts/verify_reference.py": "561fb4c694c716266f2f4322ec324cf5ed26c393fa209aa57246b24db1a6eb05",
+    "tests/collection-http.test.mjs": "dd28d93acd04e8d2349086c2c5e1401c92b4153c83bc2c7af317112c0e7d5938",
+    "tests/collection.test.mjs": "88c6eb0395d12c4b7696e50d8d811a51bb922f106dcfa105adfe509ba5390249",
+    "tests/test_json_input.py": "d161c957ac8cf4d0f1007095d984f227f0c7d880fa932ef85ae539887b0b7d82",
+    "tests/test_reference.py": "5b5cafbe425946e329055dde96dfa98c66f6022ed36182ad20363ca17021c1c8",
+    "tests/test_rest_api.py": "8e5d47103d02f7fe1bd81943166e0d380607d43b3937d1245179ce453ddfb431",
+    "tests/test_standalone.py": "653395fc135dd71e4e530b32ce600045dfbd84c4ae56a7ad65530d181aa64e39",
+    "tests/ui_rest_collection.test.cjs": "857006ab9d869ae16a711d5f8cf6878a2adb1edf4a29f34fad0ef85e9383d288",
+    "tests/ui_rest_transport.test.cjs": "bbf86fa34be485084ca349f193aed1986c4c40d6a5e4af35e0fc45073deb0189",
+    "tests/ui_text_file.test.cjs": "62d9f8243894e74da3a3627e3ce18b67625ba758a603dab90542c2a8abc5afb5",
+    "portfolio/__init__.py": "c0fbd68896da3631bec24424ba7f40258373fa63195239927826b319b73f9bf1",
+    "portfolio/db.py": "5f4ed849c96f9f926e424d877b7f2ddcc64fcfd7a9852cd8f194cd497b318769",
+    "portfolio/json_input.py": "112e77f64bfd9175b4ef55cbc5eb07e690978c872bf7281a38509632adc4f551",
+    "portfolio/openapi.py": "9c6b06ed962c7ae0f2304657d973216f7db098d2ee34fd47418c5839e34febcc",
+    "portfolio/rest_api.py": "42baa15b862bedd7e73ebead8e4bc3c30c10d87f1f8da126962018e58edc76b4",
+    "portfolio/rest_client.py": "4f5c3ba969edc48066ee48eae150d76f94abe6df3298dfbbf3d595b263272801",
+    "portfolio/server.py": "ca44db4a57c8321c99d7f9ab32dddeabeb3da62b02755b6ee566ac03e428e385",
+    "portfolio/static/capabilities.js": "5eb6e02834af7b209add95a942c03dd0d146f6f0eef1d77083effa991dcf910f",
+    "portfolio/static/data.css": "9c74cec8de046e86dca71b7cbc6be51d0c043866210bf739b9b9dededb18310d",
+    "portfolio/static/identities.css": "68c9dbd9082d42628e6deb2cea68efdab5f5f1c9ee440f63060a1ae65b4ee72f",
+    "portfolio/static/identities.js": "c77f92a853b6d0e2be4436a72b34e18a7b98542ada0f7050e0d1ea5d74381231",
+    "portfolio/static/index.html": "95fb33d2bc05f2352e74a65c713c9fde07c21eb641b42fd3f32e37415ba8c6d4",
+    "portfolio/static/observatory.css": "c4eb2a29e035aa9aa291e7d23ed324b9e6dcefe4ae8d43f0b200ac6e3582e5fc",
+    "portfolio/static/observatory.js": "5c944f0634d31a4899919f92ab659b8d9995fe8bca4b0fb09818c9fe7cd129fa",
+    "portfolio/static/openapi.json": "448da91e9f57d0d134297aab88aafedffa461226e6b6ca378bfcc7618c622a35",
+    "portfolio/static/package.json": "dbf8353f77358bc12169b7bb7301e1978d5b503e002ee927229a8993672818fc",
+    "portfolio/static/rest.css": "f3b984d820aa20495c27e18dd243b5e547e172a4959dd937b3585600d969f494",
+    "portfolio/static/rest.js": "75d31c2112ee896273707ca7d593a6783376249493273502e9bc7ac2720ca1c9",
+    "portfolio/static/rest_collection.js": "ff2103ac91486323d7d8461584c7718dd328edfb392cb69a052218223b02e576",
+    "portfolio/static/rest_transport.js": "f71741ec2631feea45b46ff5d247232409bfb9fdb58b8ffcc873c8d8a4aecca3",
+    "portfolio/static/text_file.js": "9410bb1e497cf31d13ae51a8827d8d9c4a9fa81254b09e09d8d5977de417c74a",
+    "portfolio/validation.py": "2207c22329af5575ccdac6fd52e5d3484b24c33f6b8379581c37d44e29a63c46",
+    "public/legacy-theme.css": "6f1e650154e05b2c8ec04f8cba4578008c5bf414cd43b855b36aee51ee0f8fd9"
+  },
+  "browser_scope": "These are local source/API tests. Actual CUA captures and hosted Chromium evidence are separate."
+}

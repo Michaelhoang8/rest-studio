@@ -1,0 +1,319 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "REST Studio collection publishing",
+    "version": "2.0.0",
+    "description": "Local-only museum collection editor. No production identity service. Public reads contain only published content. Original Notes contract is /legacy/openapi.json."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/catalog": {
+      "get": {
+        "summary": "Verified source object catalogue",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "404": {
+            "description": "Absent publication or route"
+          }
+        }
+      }
+    },
+    "/api/source": {
+      "get": {
+        "summary": "Exact frozen acquisition manifest",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "404": {
+            "description": "Absent publication or route"
+          }
+        }
+      }
+    },
+    "/api/workspace": {
+      "get": {
+        "summary": "Editable workspace and strong ETag",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "404": {
+            "description": "Absent publication or route"
+          }
+        }
+      },
+      "put": {
+        "summary": "Save an immutable draft revision and advance workspace version",
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One exact strong workspace ETag. Missing 428; stale 412; wildcard, weak or lists rejected."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["title", "introduction", "items"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "introduction": {
+                    "type": "string",
+                    "maxLength": 600
+                  },
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 24,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["objectId", "caption", "alt"],
+                      "properties": {
+                        "objectId": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "caption": {
+                          "type": "string",
+                          "maxLength": 700
+                        },
+                        "alt": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 300
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved workspace with ETag"
+          },
+          "400": {
+            "description": "Malformed input"
+          },
+          "412": {
+            "description": "Stale workspace"
+          },
+          "422": {
+            "description": "Invalid collection"
+          },
+          "428": {
+            "description": "Missing If-Match"
+          }
+        }
+      }
+    },
+    "/api/publications": {
+      "get": {
+        "summary": "Append-only publication history",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "404": {
+            "description": "Absent publication or route"
+          }
+        }
+      },
+      "post": {
+        "summary": "Publish saved draft; advance public pointer atomically",
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One exact strong workspace ETag. Missing 428; stale 412; wildcard, weak or lists rejected."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{16,100}$"
+            },
+            "description": "Durable retry key bound to operation, expected workspace ETag and normalized body."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["note"],
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "New immutable publication"
+          },
+          "200": {
+            "description": "Exact prior result replayed; no extra publication"
+          },
+          "409": {
+            "description": "Idempotency key reused with different request"
+          },
+          "412": {
+            "description": "Stale workspace"
+          },
+          "428": {
+            "description": "Missing If-Match"
+          }
+        }
+      }
+    },
+    "/api/public/collection": {
+      "get": {
+        "summary": "Current public publication; 404 until first publication",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "404": {
+            "description": "Absent publication or route"
+          }
+        }
+      }
+    },
+    "/api/public/publications/{id}": {
+      "get": {
+        "summary": "Immutable publication by ID",
+        "responses": {
+          "200": {
+            "description": "JSON response"
+          },
+          "404": {
+            "description": "Absent publication or route"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            },
+            "description": "Return the same immutable JSON with an attachment Content-Disposition."
+          }
+        ]
+      }
+    },
+    "/api/rollback": {
+      "post": {
+        "summary": "Append restoration referencing historical content",
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One exact strong workspace ETag. Missing 428; stale 412; wildcard, weak or lists rejected."
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{16,100}$"
+            },
+            "description": "Durable retry key bound to operation, expected workspace ETag and normalized body."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["note", "publicationId"],
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "publicationId": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "New immutable publication"
+          },
+          "200": {
+            "description": "Exact prior result replayed; no extra publication"
+          },
+          "409": {
+            "description": "Idempotency key reused with different request"
+          },
+          "412": {
+            "description": "Stale workspace"
+          },
+          "428": {
+            "description": "Missing If-Match"
+          }
+        }
+      }
+    }
+  }
+}

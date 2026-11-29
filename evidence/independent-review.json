@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-11-29T22:40:28.881220+00:00",
+  "reviewer": "independent event_platform peer",
+  "scope": [
+    "Source read: ACID draft/publication/rollback transaction boundaries and immutable histories",
+    "Exact idempotency fingerprint and expected workspace revision",
+    "Pinned source/image inventory and local file boundary",
+    "Actual HTTP implementation, HEAD framing and owned legacy child lifetime/response budget"
+  ],
+  "execution": "Read-only source review only. No reviewer test suite, live server request, database mutation, browser or child-process action. Owner-reported regression executions are not counted as reviewer executions.",
+  "findings": [
+    {
+      "issue": "Static HEAD emitted Content-Length zero for a nonempty GET representation; transformed legacy HEAD retained the pre-transform length.",
+      "resolution": "Owner serializes the same static/API representation for HEAD; Node suppresses its body. Transformed legacy HEAD omits Content-Length; untouched legacy representations retain their actual header. Source and actual-HTTP regression definitions re-read.",
+      "status": "resolved"
+    },
+    {
+      "issue": "Legacy proxy timeout was idle-only; a response could exceed the claimed total budget by dripping bytes.",
+      "resolution": "Owner added a separate absolute timer, a single settlement cleanup path and client-disconnect destruction. Source and 160 ms / 25 ms progress drip-test definition reviewed.",
+      "status": "resolved"
+    }
+  ],
+  "remaining_material_findings": [],
+  "source_sha256": {
+    "server/contracts.js": "830817e8795a650bce18e7ff7808f5c3016c7ccae613abf999ce8b6e32feb090",
+    "server/source.js": "46a5ca95eb445a2221e772f3b4534f5a12d7c257de8ecf6bd5a6fce951da8dcf",
+    "server/store.js": "dc94027b9eaa07de9c89e5e3e3c46dc484dbe4a05a6fb44e3924fcebb3569f67",
+    "server/http.js": "1946715abfed3d3c32f5ca751ff2ff59173a38282d4d6f868a76e380e65cdcf0",
+    "server/legacy.js": "49eb8133fb3c4c61bdb84426609840d380c1969f3adbdd7a23b0182ef3dbf24f",
+    "scripts/legacy_service.py": "7b0d52a0a094222f47aaaba47872a6383ee9b1c7856df5e53685d6c0efd94a59",
+    "tests/collection-http.test.mjs": "dd28d93acd04e8d2349086c2c5e1401c92b4153c83bc2c7af317112c0e7d5938"
+  },
+  "limits": "Bounded peer review of the stated local, trusted-files implementation. This is not a security certification, independent execution of the owner\u2019s reported 26 tests, or assessment of an internet deployment.",
+  "follow_up": "Source-read additive native export header change: publication detail with download=1 returns Content-Disposition attachment; plain GET retains its representation. Reviewer did not execute the browser bridge."
+}

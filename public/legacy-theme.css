@@ -1,0 +1,120 @@
+@font-face {
+  font-family: Karla;
+  src: url("/fonts/karla.ttf");
+}
+@font-face {
+  font-family: Bodoni Moda;
+  src: url("/fonts/bodonimoda.ttf");
+}
+html {
+  color-scheme: dark;
+  font-family: Karla, sans-serif;
+  font-size: 16px;
+  --muted: #c4b9ad;
+  --line: #62574a;
+}
+body {
+  background: #1d1b19 !important;
+  color: #eee8df !important;
+  font-family: Karla, sans-serif !important;
+  font-size: 16px;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family:
+    Bodoni Moda,
+    serif !important;
+}
+button,
+input,
+textarea,
+select,
+table {
+  font-family: Karla, sans-serif !important;
+  font-size: 14px !important;
+}
+header,
+section,
+aside,
+dialog,
+.source,
+.response,
+.request-settings {
+  background: #24211e !important;
+  color: #eee8df !important;
+  border-color: #62574a !important;
+}
+input,
+textarea,
+select,
+pre,
+code {
+  background: #171513 !important;
+  color: #eee8df !important;
+}
+button {
+  color: #eee8df !important;
+  border-color: #7d6d5c !important;
+}
+button.primary {
+  background: #694c39 !important;
+}
+label,
+p,
+td,
+th,
+small {
+  color: inherit;
+}
+a {
+  color: #e7b394 !important;
+}
+.brand span,
+.hint,
+.stat small,
+.response-caption,
+.response-meta,
+.response-tools,
+.note small,
+.response-pagination,
+.extension-report h3,
+summary,
+#body-empty,
+#headers,
+#import-feedback {
+  color: #c4b9ad !important;
+}
+.brand span,
+nav,
+.request-settings label,
+summary,
+#notice,
+#body-empty,
+.note strong {
+  font-family: Karla, sans-serif;
+  font-size: 14px;
+}
+.hint,
+.stat small,
+.stat strong,
+.response-caption,
+.note small,
+.response-pagination,
+#headers,
+#import-feedback,
+#delete-warning {
+  font-size: 12px;
+}
+h1,
+h3 {
+  font-size: 16px;
+}
+h2 {
+  font-size: 18px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #b7aa9c;
+}

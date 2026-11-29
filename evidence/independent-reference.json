@@ -1,0 +1,15 @@
+{
+  "source_hash": "333cbae1991a3bf4678f97b42e5cb80651d08656251fe2424b24c3806aecdcfe",
+  "requested_records": 80,
+  "eligible_records": 64,
+  "excluded_records": 16,
+  "unchanged_jpeg_bytes": 6366844,
+  "projected_metadata_fields_per_record": 10,
+  "workflow": {
+    "drafts": 3,
+    "publications": 3,
+    "idempotency_records": 3,
+    "final_workspace_version": 6
+  },
+  "scope": "Independent Python source/hash/image eligibility, catalogue projection, immutable publication and idempotency fingerprint reconciliation. The Node implementation is not imported."
+}

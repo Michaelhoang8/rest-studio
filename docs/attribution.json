@@ -1,0 +1,14 @@
+[
+  {
+    "file": "source/met/UPSTREAM-LICENSE",
+    "url": "https://raw.githubusercontent.com/metmuseum/openaccess/529e5730e811439e1900429da21d8ea6486688f0/LICENSE",
+    "commit": "529e5730e811439e1900429da21d8ea6486688f0",
+    "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+  },
+  {
+    "file": "source/met/UPSTREAM-README.md",
+    "url": "https://raw.githubusercontent.com/metmuseum/openaccess/529e5730e811439e1900429da21d8ea6486688f0/README.md",
+    "commit": "529e5730e811439e1900429da21d8ea6486688f0",
+    "sha256": "ac9314989c15f006f58b81de77753069fb69e202b2723d652fed6b90788f7da5"
+  }
+]

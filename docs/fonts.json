@@ -1,0 +1,26 @@
+[
+  {
+    "file": "public/fonts/bodonimoda.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/6ce172f74aa355ea43eb964fa4a91570a4d3064d/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf",
+    "commit": "6ce172f74aa355ea43eb964fa4a91570a4d3064d",
+    "sha256": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf"
+  },
+  {
+    "file": "public/fonts/bodonimoda-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/6ce172f74aa355ea43eb964fa4a91570a4d3064d/ofl/bodonimoda/OFL.txt",
+    "commit": "6ce172f74aa355ea43eb964fa4a91570a4d3064d",
+    "sha256": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046"
+  },
+  {
+    "file": "public/fonts/karla.ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/130fcfb0ff422fec96b335616b2ca99f91914792/ofl/karla/Karla%5Bwght%5D.ttf",
+    "commit": "130fcfb0ff422fec96b335616b2ca99f91914792",
+    "sha256": "ed3ca4cd9bdd899c543927c30bf5ff50706b24b3f2b7328e64b25f7d2a9d23dc"
+  },
+  {
+    "file": "public/fonts/karla-OFL.txt",
+    "url": "https://raw.githubusercontent.com/google/fonts/130fcfb0ff422fec96b335616b2ca99f91914792/ofl/karla/OFL.txt",
+    "commit": "130fcfb0ff422fec96b335616b2ca99f91914792",
+    "sha256": "edf2c840acb9570fe02f40721126aa0da4e4011a0030cc6dce30780569f609b6"
+  }
+]

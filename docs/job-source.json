@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "employer": "CSC Generation / One Kings Lane",
+  "title": "Junior Software Engineer",
+  "location": "Remote Toronto; posting describes Remote US or Canada and an in-person interview at a company hub",
+  "level": "0\u20133 years; coursework, internships and personal projects accepted",
+  "official_url": "https://jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185",
+  "application_url": "https://jobs.lever.co/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185/apply",
+  "api_url": "https://api.lever.co/v0/postings/cscgeneration-2/61ba3ce6-b92b-45b4-932d-0c66e5e19185?mode=json",
+  "verification_date": "2026-11-29",
+  "status": "Official Lever API returned full posting and application URL. Branded page extraction returned HTTP 403; no claim of successfully rendering that page.",
+  "official_api_sha256": "5c600caadcf060fda548204faa2759e7851b26b010f53a8a227ec67e8d2b2a79",
+  "created_at_api": "2026-11-09T18:56:58.365Z",
+  "date_scope": "API createdAt, not an independently confirmed publication or closing date",
+  "summary": "Early-career role supporting React and TypeScript interfaces, Node REST endpoints, basic data models and ecommerce tooling. Responsibilities emphasize small complete features, testing, responsive layouts, reliability, edge cases and readable code. This project demonstrates a museum catalogue publication workflow using those skills; it does not implement commerce or claim affiliation with the employer.",
+  "mapping": {
+    "React/TypeScript": "Typed visual editor, published gallery, conflict recovery and responsive source inspection",
+    "Node REST/data models": "SQLite transactions, strong workspace ETags, append-only publication records, idempotent retries and rollback",
+    "Testing/reliability": "HTTP boundary tests, abrupt-process recovery, independent source and history reconciliation",
+    "Accessibility awareness": "Authored image descriptions, labelled controls, native dialogs, visible focus and reduced-motion support; no blanket conformance claim"
+  }
+}

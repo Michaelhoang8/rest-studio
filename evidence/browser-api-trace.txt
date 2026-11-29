@@ -1,0 +1,141 @@
+API inspector
+Close
+
+Actual requests from this tab. Publication retries retain their original key, body and precondition.
+
+Collection OpenAPI contract
+
+GET /api/publications
+200 · 2.6 ms
+GET /api/workspace
+200 · 2.5 ms
+POST /api/rollback
+200 · 4.5 ms
+If-Match
+"workspace-5-301263f9ba18a3dc"
+Response ETag
+"workspace-6-301263f9ba18a3dc"
+Idempotency-Key
+aa50b263-f0bf-4f5d-8751-dd23bf29697b
+Request
+{
+  "publicationId": 1,
+  "note": "Restore the initial published title while retaining the newer editorial draft."
+}
+Response
+{
+  "publication": {
+    "id": 3,
+    "draftRevision": 2,
+    "kind": "rollback",
+    "restoredFrom": 1,
+    "note": "Restore the initial published title while retaining the newer editorial draft.",
+    "createdAt": "2026-11-29T22:45:27.734Z",
+    "content": {
+      "title": "Vases & bowls",
+      "introduction": "",
+      "items": [
+        {
+          "objectId": 202191,
+          "caption": "",
+          "alt": "Vase (vase hollandais), Sèvres Manufactory, 1761"
+        },
+        {
+          "objectId": 205482,
+          "caption": "",
+          "alt": "Vase (vase Indien), Sèvres Manufactory, 1760"
+        },
+        {
+          "objectId": 232384,
+          "caption": "",
+          "alt": "Vase (Vase hollandois), Sèvres Manufactory, 1761"
+        },
+        {
+          "objectId": 200873,
+          "caption": "",
+          "alt": "Vase (vase le boitteux), Vincennes Manufactory, ca. 1752–53"
+        },
+        {
+          "objectId": 13528,
+          "caption": "",
+          "alt": "Vase, Faience Manufacturing Company, 1886–90"
+        },
+        {
+          "objectId": 16755,
+          "caption": "Louis C. Tiffany, ca. 1900. Free-blown Favrile glass. The Metropolitan Museum of Art, object 16755.",
+          "alt": "Tall iridescent gold and purple glass vase with pale oval markings, a narrow neck, and a flared rim."
+        },
+        {
+          "objectId": 14273,
+          "caption": "",
+          "alt": "Vase, George Duncan and Sons, ca. 1878–90"
+        }
+      ]
+    },
+    "contentHash": "ed957542f91fbf9d872ab71049b06dcbf5500d553309664d9084401b598f0c40",
+    "sourceHash": "333cbae1991a3bf4678f97b42e5cb80651d08656251fe2424b24c3806aecdcfe",
+    "etag": "\"publication-3-ed957542f91fbf9d\""
+  },
+  "workspace": {
+    "version": 6,
+    "draftRevision": 3,
+    "publicationId": 3,
+    "content": {
+      "title": "Porcelain & glass",
+      "introduction": "",
+      "items": [
+        {
+          "objectId": 202191,
+          "caption": "",
+          "alt": "Vase (vase hollandais), Sèvres Manufactory, 1761"
+        },
+        {
+          "objectId": 205482,
+          "caption": "",
+          "alt": "Vase (vase Indien), Sèvres Manufactory, 1760"
+        },
+        {
+          "objectId": 232384,
+          "caption": "",
+          "alt": "Vase (Vase hollandois), Sèvres Manufactory, 1761"
+        },
+        {
+          "objectId": 200873,
+          "caption": "",
+          "alt": "Vase (vase le boitteux), Vincennes Manufactory, ca. 1752–53"
+        },
+        {
+          "objectId": 13528,
+          "caption": "",
+          "alt": "Vase, Faience Manufacturing Company, 1886–90"
+        },
+        {
+          "objectId": 16755,
+          "caption": "Louis C. Tiffany, ca. 1900. Free-blown Favrile glass. The Metropolitan Museum of Art, object 16755.",
+          "alt": "Tall iridescent gold and purple glass vase with pale oval markings, a narrow neck, and a flared rim."
+        },
+        {
+          "objectId": 14273,
+          "caption": "",
+          "alt": "Vase, George Duncan and Sons, ca. 1878–90"
+        }
+      ]
+    },
+    "contentHash": "301263f9ba18a3dceaa10b7d5933874f7310dd6369c2ba0555be248d4cf2ad76",
+    "sourceHash": "333cbae1991a3bf4678f97b42e5cb80651d08656251fe2424b24c3806aecdcfe",
+    "etag": "\"workspace-6-301263f9ba18a3dc\""
+  },
+  "replayed": true
+}
+GET /api/publications
+200 · 2.1 ms
+GET /api/workspace
+200 · 3.6 ms
+POST /api/rollback
+201 · 6.2 ms
+GET /api/publications
+200 · 5.2 ms
+GET /api/workspace
+200 · 4.6 ms
+GET /api/catalog
+200 · 6.4 ms
