@@ -193,8 +193,8 @@
     },
     {
       "file": "evidence/ci/run.json",
-      "bytes": 9802,
-      "sha256": "32e9310f2fea766b3772fc6c3e6fa5f2bccb6772891d6d59d730be54f6200615"
+      "bytes": 14752,
+      "sha256": "bbc0362b59fcfa443314e9e81341db7de6e8cb87f5e17e2b4d6a7de526610bd6"
     },
     {
       "file": "evidence/independent-reference.json",
