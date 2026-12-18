@@ -55,16 +55,13 @@ The [actual browser session](evidence/browser-session.json) added a seventh obje
 
 </details>
 
-## Design and role fit
+## Design
 
 The warm charcoal workspace uses locally bundled **Bodoni Moda and Karla**. The object photograph is the main working surface; sequence and presentation controls stay in context. Public pages use a separate editorial arrangement. The original source images remain unchanged.
-
-The project is grounded in CSC Generation / One Kings Lane's recent **Junior Software Engineer** posting: React/TypeScript interfaces, Node REST, data models, tests and responsive UI. The official Lever API was verified on 29 November 2026. [Job source and mapping](docs/job-source.json) distinguish that verification from a branded page that blocked extraction. This is an independent portfolio project, not an employer product.
 
 - [Architecture and transaction contracts](docs/ARCHITECTURE.md)
 - [Source selection, rights and limits](docs/PROVENANCE.md)
 - [Runbook and failure walkthrough](docs/RUNBOOK.md)
-- [Conversational interview guide](docs/INTERVIEW.md)
 - [Archived original Notes documentation](docs/LEGACY.md)
 
 Application code is [MIT licensed](LICENSE); Met data/images and bundled fonts retain their [separate licenses](docs/PROVENANCE.md). There is no claim of museum affiliation, production deployment, broad accessibility conformance or real customer outcomes.

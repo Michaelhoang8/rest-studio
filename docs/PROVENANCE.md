@@ -16,14 +16,10 @@ This is a **bounded editorial selection**: the first 40 IDs from each `v1.1/sear
 
 Acquisition resumed an incomplete directory after a URL containing a literal space and a publisher 404 exposed boundary cases. The final manifest's `started_at` marks the final resumed attempt; some cached response bytes were retrieved earlier on the same date. It is not a per-response retrieval timestamp or an atomic publisher snapshot. The accepted manifest is never overwritten by the acquisition command. URL path spaces are percent-encoded for transport; the exact supplied image URL remains in the manifest.
 
-The photographs are not AI-generated, cut out, recolored or cropped. `object-fit: contain` preserves the full supplied image. Collection titles, ordering, captions, alt descriptions and workflow notes are authored application content, separate from the publisher's original records. Source metadata and source links remain visible in the object drawer. Neither The Met nor the job's employer is affiliated with this project.
+The photographs are not AI-generated, cut out, recolored or cropped. `object-fit: contain` preserves the full supplied image. Collection titles, ordering, captions, alt descriptions and workflow notes are authored application content, separate from the publisher's original records. Source metadata and source links remain visible in the object drawer. The Met is not affiliated with this project.
 
 ## Fonts and project license
 
 Bodoni Moda and Karla are locally bundled from pinned Google Fonts commits under the SIL Open Font License. [fonts.json](fonts.json) records the URLs and hashes; original license bytes are in `public/fonts`. Application code uses [MIT](../LICENSE). The project's license does not replace the museum or font licenses.
 
 ## Job grounding
-
-The official Lever API for CSC Generation / One Kings Lane's **Junior Software Engineer** role returned the full posting and application URL on 29 November 2026. Its API creation timestamp is 9 November 2026; that is not an independently confirmed posting or closing date. The role accepts early-career experience and describes React, TypeScript, Node REST, basic data models, testing and reliable responsive interfaces. The branded page returned 403 to extraction, which is recorded honestly in [job-source.json](job-source.json).
-
-The museum catalogue is an adjacent content-publishing workflow for those skills. It deliberately contains no invented sales, prices, customer accounts or inventory, and does not claim to reproduce an employer's product.

@@ -37,11 +37,6 @@
       "sha256": "7ab444299a906e8504a6a3ad0d727b72e7f55968eb4db6d97462e4696a3543b1"
     },
     {
-      "file": "docs/INTERVIEW.md",
-      "bytes": 3788,
-      "sha256": "b9077c86b535232587ccdd4017e0e96a3823b268e222a6752ff462098c21726e"
-    },
-    {
       "file": "docs/LEGACY.md",
       "bytes": 3168,
       "sha256": "9217f2604fe4d29508be2ec9b9b8b55034b65eb5b8e43f4e878f493eddead7b9"
@@ -75,11 +70,6 @@
       "file": "docs/fonts.json",
       "bytes": 1291,
       "sha256": "9ce4b752fcca654e0bb6ce0d0414d84dd59af2bcb49a7efd72ec81948ec7355b"
-    },
-    {
-      "file": "docs/job-source.json",
-      "bytes": 2047,
-      "sha256": "5d312e7324eb9c83d4f4abb9202aaf2a32998be13b6b5c7d9c898c1249320cff"
     },
     {
       "file": "docs/openapi.json",

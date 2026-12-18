@@ -32,5 +32,5 @@
   ],
   "verification": "evidence/browser-download-verification.json",
   "console_errors_main": [],
-  "scope": "Local single-reviewer demonstration, real public museum records; no public network deployment or employer affiliation."
+  "scope": "Local single-reviewer demonstration, real public museum records; no public network deployment."
 }
