@@ -21,5 +21,3 @@ The photographs are not AI-generated, cut out, recolored or cropped. `object-fit
 ## Fonts and project license
 
 Bodoni Moda and Karla are locally bundled from pinned Google Fonts commits under the SIL Open Font License. [fonts.json](fonts.json) records the URLs and hashes; original license bytes are in `public/fonts`. Application code uses [MIT](../LICENSE). The project's license does not replace the museum or font licenses.
-
-## Job grounding
