@@ -83,11 +83,11 @@
     "web/main.tsx": "6b3a845f0832561517e25cbba58619bcc737c4c19e44020aa3a9e9d7987be1d4",
     "web/style.css": "cc70c1c2684b4288b05c25d6aec9088e876035e602ed93eaf0f2563f64347aa0",
     "scripts/acquire.py": "6178044f706b476ea52e890d79e69901dacc6a8e19980666e47f45026b297b32",
-    "scripts/browser_checks.py": "c25b2248b4ea0f1dbbe338e7c1a34d158254ca78f287e39daf316678a010208b",
+    "scripts/browser_checks.py": "696c2aa40dca555a9433e9ff113ffcf9260a544f69154e1452266ee73ce0c5a9",
     "scripts/export_reference.mjs": "df5b6d216c34386f5c581a89e59a25af74b32972fecb0d47c031d6b14822a5b5",
-    "scripts/finalize.py": "8b7a6109320aacfc2aabb6fcffaeb2feb46725a60a0eb3081e4d48381986b5ba",
+    "scripts/finalize.py": "9d71d7c661df356d6df13b43e8ec2a0c6240689e59ebc1a536b0ceb26f54e4c0",
     "scripts/legacy_service.py": "7b0d52a0a094222f47aaaba47872a6383ee9b1c7856df5e53685d6c0efd94a59",
-    "scripts/validate.py": "96745c5ffc65eaad059392effe3cb29830b223e71b90817d8e902472661f5b5a",
+    "scripts/validate.py": "08e82ae0712655f2c480d5812baa9169f04e33825339d55584804760845b06e5",
     "scripts/verify_reference.py": "561fb4c694c716266f2f4322ec324cf5ed26c393fa209aa57246b24db1a6eb05",
     "tests/collection-http.test.mjs": "dd28d93acd04e8d2349086c2c5e1401c92b4153c83bc2c7af317112c0e7d5938",
     "tests/collection.test.mjs": "88c6eb0395d12c4b7696e50d8d811a51bb922f106dcfa105adfe509ba5390249",
@@ -122,5 +122,5 @@
     "portfolio/validation.py": "2207c22329af5575ccdac6fd52e5d3484b24c33f6b8379581c37d44e29a63c46",
     "public/legacy-theme.css": "6f1e650154e05b2c8ec04f8cba4578008c5bf414cd43b855b36aee51ee0f8fd9"
   },
-  "browser_scope": "These are local source/API tests. Actual CUA captures and hosted Chromium evidence are separate."
+  "browser_scope": "These are local source/API tests. Actual browser captures and hosted Chromium evidence are separate."
 }

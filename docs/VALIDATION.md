@@ -18,7 +18,7 @@ The independent Python checker does not import the Node implementation. It verif
 
 ## Actual browser evidence
 
-The root reviewer operated the running app through the in-app browser. The [session record](../evidence/browser-session.json) distinguishes genuine publisher records from authored review text. Observed actions include adding object 16755, saving draft 2, publishing revision 1, saving a newer title, rejecting a stale second tab, publishing revision 2, restoring publication 1 as revision 3, and replaying the restoration without creating another row. The editable title remains **Porcelain & glass** while the public title is **Vases & bowls**.
+The reviewer operated the running app through the in-app browser. The [session record](../evidence/browser-session.json) distinguishes genuine publisher records from authored review text. Observed actions include adding object 16755, saving draft 2, publishing revision 1, saving a newer title, rejecting a stale second tab, publishing revision 2, restoring publication 1 as revision 3, and replaying the restoration without creating another row. The editable title remains **Porcelain & glass** while the public title is **Vases & bowls**.
 
 Native downloaded publications are retained unchanged:
 

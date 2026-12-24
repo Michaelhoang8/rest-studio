@@ -70,7 +70,7 @@ def main():
         "checks": results,
         "source_hash_policy": "UTF-8 authored source bytes with CRLF normalized to LF; upstream museum/font bytes separately checked without normalization",
         "source_sha256": sources,
-        "browser_scope": "These are local source/API tests. Actual CUA captures and hosted Chromium evidence are separate.",
+        "browser_scope": "These are local source/API tests. Actual browser captures and hosted Chromium evidence are separate.",
     }
     (ROOT / "evidence/local-checks.json").write_text(
         json.dumps(evidence, indent=2) + "\n", encoding="utf-8", newline="\n"

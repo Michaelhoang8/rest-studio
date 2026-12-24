@@ -1,4 +1,4 @@
-"""Hosted CI Chromium workflow. Local visual evidence is captured separately via CUA."""
+"""Hosted CI Chromium workflow. Local visual evidence is captured separately in a local browser."""
 
 import json
 import os

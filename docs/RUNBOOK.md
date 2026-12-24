@@ -63,7 +63,7 @@ For a real browser-downloaded publication, compare it to the local database and 
 python scripts/verify_reference.py --download evidence/browser-publication.json --database .runtime/review.sqlite3 --output evidence/browser-download-verification.json
 ```
 
-Hosted CI runs the same data/API tests on Windows and Ubuntu, then a real Chromium workflow on Ubuntu 24.04 with Playwright 1.58.0. The hosted workflow exercises edit/save/publish/download, stale two-tab edits, session recovery, mobile width, dialog Escape and the legacy route. Actual local visual screenshots are captured separately through the computer-use browser; no rendered mock screenshots are used.
+Hosted CI runs the same data/API tests on Windows and Ubuntu, then a real Chromium workflow on Ubuntu 24.04 with Playwright 1.58.0. The hosted workflow exercises edit/save/publish/download, stale two-tab edits, session recovery, mobile width, dialog Escape and the legacy route. Actual local visual screenshots are captured separately in a local browser; no rendered mock screenshots are used.
 
 ## Acquire a new snapshot
 

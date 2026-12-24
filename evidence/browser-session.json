@@ -2,7 +2,7 @@
   "schema": 1,
   "reviewed_utc": "2026-11-29T22:49:46.314329+00:00",
   "url": "http://127.0.0.1:8911/",
-  "method": "Root agent operated the actual browser UI. API exports downloaded through native attachment controls and independently reconciled with SQLite and source hashes.",
+  "method": "Local browser review. API exports downloaded through native attachment controls and independently reconciled with SQLite and source hashes.",
   "actions": [
     "Filtered library for glass; added source object16755 to initial6-object draft.",
     "Authored descriptive alt text and factual caption after inspecting actual source image; moved object to position6.",

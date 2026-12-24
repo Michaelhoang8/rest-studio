@@ -31,7 +31,7 @@ def main():
         (folder / "manifest.json").write_text(
             json.dumps(
                 {
-                    "kind": "Actual running application screenshots captured through CUA by the root reviewer; source photographs are publisher originals, not generated artwork",
+                    "kind": "Actual running application screenshots captured in a local browser; source photographs are publisher originals, not generated artwork",
                     "captures": shots,
                 },
                 indent=2,
