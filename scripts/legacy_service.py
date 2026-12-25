@@ -7,8 +7,8 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from portfolio.db import initialize
-from portfolio.server import handler_for
+from notes.db import initialize
+from notes.server import handler_for
 
 database = sys.argv[1]
 initialize(database)

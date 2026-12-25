@@ -1,12 +1,6 @@
-# Archived Notes workspace documentation
-
-This document describes the preserved original app. Its historical screenshot predates the collection rebuild. The new entry point and current evidence are in the repository README.
-
-# REST Studio
+# Notes
 
 Explore a versioned Notes API with ETags, conditional reads, idempotency, and OpenAPI.
-
-![REST Studio preview](app.png)
 
 ## Run
 
@@ -20,8 +14,8 @@ Open http://127.0.0.1:8000/. Use `python run.py --port 8001` to run alongside an
 For REST requests, configure a session key before launching (PowerShell):
 
 ```powershell
-$env:PORTFOLIO_API_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
-Set-Clipboard $env:PORTFOLIO_API_KEY
+$env:NOTES_API_KEY = python -c "import secrets; print(secrets.token_urlsafe(32))"
+Set-Clipboard $env:NOTES_API_KEY
 python run.py
 ```
 
@@ -37,11 +31,11 @@ The interface uses its own stylesheet and does not load the original shared iden
 
 ## API example
 
-`examples/request.json` contains a fictional request body and its endpoint. Browser analysis requests use `Content-Type: application/json` and `X-Portfolio-Client: browser`; Notes requests use `X-API-Key`. All routes are local to this app.
+`examples/request.json` contains a fictional request body and its endpoint. Browser analysis requests use `Content-Type: application/json` and `X-Notes-Client: browser`; Notes requests use `X-API-Key`. All routes are local to this app.
 
 ## Architecture
 
-The browser uses plain JavaScript and CSS, a loopback Python HTTP server validates requests, and domain functions produce the reports or transactional writes. `portfolio/` is the retained internal Python package name; this repository serves only **REST Studio**. Its database contains only this app's tables. Shared validation, CSV helpers, and visual utilities have local copies, so changes can be released independently.
+The browser uses plain JavaScript and CSS, a loopback Python HTTP server validates requests, and domain functions produce the reports or transactional writes. `notes/` is the retained internal Python package name; this repository serves only **REST Studio**. Its database contains only this app's tables. Shared validation, CSV helpers, and visual utilities have local copies, so changes can be released independently.
 
 ## Verify
 
@@ -55,8 +49,4 @@ Node.js 22+ is used for frontend checks only. GitHub Actions tests Linux on Pyth
 
 ## Scope
 
-Designed as a local portfolio/demo application. The standard-library server is not a production internet deployment. Notes routes require the configured shared API key; this is not multi-user authorization.
-
-## Source provenance
-
-Extracted from [Portfolio Lab](https://github.com/Michaelhoang8/portfolio-lab) at commit `ce14f2cf297c6dfbd5895b9138626b7e69530ec0`. The original repository retains the genuine development history. This repository begins with the standalone extraction; history has not been backdated. Runtime databases and credentials were not copied.
+Designed as a local notes/demo application. The standard-library server is not a production internet deployment. Notes routes require the configured shared API key; this is not multi-user authorization.

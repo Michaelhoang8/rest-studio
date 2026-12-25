@@ -1,67 +1,80 @@
 # REST Studio
 
-A museum collection editor and versioned publication API built with **React, TypeScript, Node 24 and SQLite**. Arrange genuine Met Open Access objects, edit presentation text, save with a strong ETag, publish an immutable revision, and restore earlier content without rewriting history.
+Put on a museum show, open the doors, and find out what happens when too many people turn up. The show is real art from The Met. The crowd is thousands of real requests to a real server.
 
-The source contains **64 eligible public-domain objects and unchanged JPEGs**, selected from 80 requested Met records. The editor is a local single-user demonstration. It contains no invented prices, sales or inventory.
+![Little round people lining up at a ticket desk as more and more arrive, then a rope goes up](docs/images/queue.webp)
 
-![Collection editor with an authentic Met vase](docs/screenshots/editor.jpg)
+**Try it:** download [door/index.html](door/index.html) and open it. It's one file and it works offline.
 
-## Run
+## Mind the queue
 
-Requires Node 24.20.0 and Python 3.13. Museum data and images are already included; ordinary use is offline.
+Every visitor's ticket gets checked at one desk. Slide the crowd up and the wait hardly moves, hardly moves, then shoots up. That isn't only a cartoon: the same thing was measured on this repo's own ticket check, which can do about 540 a second.
 
-```text
+| How busy | Unluckiest 1 in 100, anyone can join | Unluckiest 1 in 100, line roped off at 20 | Turned away by the rope |
+| -------: | -----------------------------------: | ----------------------------------------: | ----------------------: |
+|      50% |                                13 ms |                                     11 ms |                      0% |
+|      80% |                                45 ms |                                     31 ms |                      0% |
+|      97% |                                52 ms |                                     44 ms |                      1% |
+|     120% |                                1.2 s |                                     47 ms |                     10% |
+|     150% |                                3.8 s |                                     51 ms |                     28% |
+
+Past 100%, the line never stops growing, so those two numbers only depend on how long you leave it. A rope turns some people away and keeps it quick for everyone else.
+
+The easy way of testing misses all this. Four fake visitors who wait politely for each answer said the unluckiest wait was **10 ms**. A crowd at the same level, who kept turning up whether or not it was ready, got **1.2 seconds**.
+
+## Put on a show
+
+The rest is an editor for a museum show. Pick from 64 things in The Met's open collection, put them in order, write the cards, and open the doors. Visitors can book a free timed ticket and use it at the desk.
+
+![A gallery wall with two framed vases](docs/images/show.webp)
+
+It's a React and TypeScript page on a small Node server, with SQLite underneath, and it takes care of the things that go wrong in real ones:
+
+- **Two people editing at once.** The second one to save is told, and keeps their work.
+- **Clicking twice.** The same booking or the same opening only ever happens once.
+- **The last few places.** A hundred people going for forty places get exactly forty.
+- **Guessing ticket codes.** Five tries, then one every ten seconds. Codes are kept scrambled, so a stolen list is no use.
+- **Changing your mind.** Every version that's been on show is kept, and any of them can come back.
+
+There's also an older notes service at `/legacy/`, in Python, for trying out the same ideas one request at a time.
+
+## Run it
+
+Node 24 and Python 3.13. No account, no key, no internet.
+
+```sh
 npm ci
 npm run build
 npm start
 ```
 
-Open **http://127.0.0.1:8911**. The first run creates an unpublished six-object draft. Save an edit, publish with a note, then open the public gallery. See the [runbook](docs/RUNBOOK.md) for separate databases, conflicts, retries and the preserved Notes API.
-
-## What is implemented
-
-- Image-led editor with object ordering, source library, authored captions and required image descriptions; responsive dark gallery with full, uncropped museum photographs.
-- Strong `If-Match` preconditions for draft saves and publication actions. Stale edits return 412 and retain the unsaved draft, including after a reload.
-- Publication idempotency bound to the operation, body and expected workspace revision. Exact retries return the original result; conflicting reuse returns 409.
-- Append-only drafts, publications and retry receipts. Rollback creates a new publication referencing earlier content while leaving the editable draft unchanged.
-- Actual request inspector, immutable JSON downloads, source-record downloads and an [OpenAPI contract](docs/openapi.json).
-- Bounded acquisition, per-record rights eligibility, exact source/image hashes and startup verification. Runtime accepts only verified object IDs and serves images from the same origin.
-- The original Python Notes API, tests and history remain available at `/legacy/`, including its API-key requirement and separate OpenAPI contract.
-
-## Evidence
-
-Local verification passes **26 Node tests and 34 Python tests**. The tests exercise real HTTP requests, two-connection stale writes, duplicate JSON, body deadlines, idempotency conflicts, immutable history and recovery after a child process exits inside an uncommitted transaction. The original 31 Python and 10 Node checks are included in those totals.
-
-The [independent Python reconciliation](evidence/independent-reference.json) checks all 80 requested source responses, 64 image files, 640 projected metadata fields, three actual publication records and three retry fingerprints. The [retained lifecycle](evidence/lifecycle.json) clearly labels its authored captions and failure/retry exercises as controlled fixtures. Mutation tests challenge the verifier with altered rights, metadata, hashes and revision semantics.
-
-The [CI workflow](.github/workflows/test.yml) runs Windows/Linux API and source checks, plus a real hosted Chromium edit/publish/download/conflict workflow. [Hosted run 46320787587](https://github.com/Michaelhoang8/rest-studio/actions/runs/46320787587) passed all three jobs on implementation commit `4cbaef8`; its [browser result](evidence/ci/browser-ci.json) and [run record](evidence/ci/run.json) are retained.
-
-The [actual browser session](evidence/browser-session.json) added a seventh object, published two versions, retained a stale tab's rejected draft, restored publication 1 as publication 3, and replayed that restoration without another history row. Both native downloads match SQLite and the frozen source: [publication 2 proof](evidence/browser-download-2-verification.json) and [publication 3 proof](evidence/browser-download-verification.json). [Capture hashes and dimensions](docs/screenshots/manifest.json) identify all 12 images below.
+Then open <http://127.0.0.1:8911>.
 
 <details>
-<summary>Running workflow screenshots</summary>
+<summary>Good to know</summary>
 
-![Verified object library](docs/screenshots/library.jpg)
-![Original source record and image hashes](docs/screenshots/source.jpg)
-![Verified source snapshot and eligibility](docs/screenshots/snapshot.jpg)
-![Publishing a saved draft](docs/screenshots/publish.jpg)
-![Public collection gallery](docs/screenshots/gallery.jpg)
-![Immutable publication and restoration history](docs/screenshots/history.jpg)
-![Stale edit retained after a conflict](docs/screenshots/conflict.jpg)
-![Actual REST request inspector](docs/screenshots/api.jpg)
-![Mobile collection editor](docs/screenshots/mobile.jpg)
-![Mobile published gallery](docs/screenshots/mobile-gallery.jpg)
-![Preserved Notes API workspace](docs/screenshots/legacy.jpg)
+- Measured on a small computer with two processors, where the crowd and the desk share. Another computer gives other numbers and the same shape. Each figure is the middle one of three goes of eight seconds.
+- Each wait is counted from when a request was due, not when it was sent, so the tester being late can't hide anything.
+- Checking a code is slow on purpose (scrypt). That's what makes the desk the bottleneck.
+- Tries are counted by address. Somebody with a thousand computers gets a thousand lots of tries, and that's what the rope is for.
+- It only answers to your own computer. There are no accounts, so don't put it on the internet as it is.
+
+More detail: [how it works](docs/ARCHITECTURE.md), [running it](docs/RUNBOOK.md), [everything the server can do](docs/openapi.json), [where the art came from](docs/PROVENANCE.md), [the notes service](docs/LEGACY.md).
 
 </details>
 
-## Design
+## Checking it
 
-The warm charcoal workspace uses locally bundled **Bodoni Moda and Karla**. The object photograph is the main working surface; sequence and presentation controls stay in context. Public pages use a separate editorial arrangement. The original source images remain unchanged.
+```sh
+npm test
+python -m unittest discover -s tests
+```
 
-- [Architecture and transaction contracts](docs/ARCHITECTURE.md)
-- [Source selection, rights and limits](docs/PROVENANCE.md)
-- [Runbook and failure walkthrough](docs/RUNBOOK.md)
-- [Archived original Notes documentation](docs/LEGACY.md)
+- The queue on the page has to match two old formulas for how long lines get, one from 1917 and one from the 1930s.
+- Wrong codes and made-up visits have to get exactly the same answer, so nobody can tell which visits exist.
+- A Python script that shares no code with the server checks all 64 photos and records against what the museum sent.
+- A real browser books a ticket, uses it, and tries to use it again.
 
-Application code is [MIT licensed](LICENSE); Met data/images and bundled fonts retain their [separate licenses](docs/PROVENANCE.md). There is no claim of museum affiliation, production deployment, broad accessibility conformance or real customer outcomes.
+## Licences
+
+Code: [MIT](LICENSE). Art and records: The Metropolitan Museum of Art, Open Access (CC0). Fonts: Dela Gothic One and Zen Kaku Gothic New, OFL.

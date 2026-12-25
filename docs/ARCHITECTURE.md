@@ -44,3 +44,9 @@ All catalogue metadata and images are checked at startup and image bytes are hel
 The Node process launches only its own Python child with an ephemeral loopback port, a separate SQLite path and hidden Windows window. A pipe ties its lifetime to the parent: stdin EOF shuts the Python server down, including after abrupt parent death. Graceful Node shutdown closes HTTP connections, ends that pipe and waits with a bounded fallback. The gateway prefixes Notes asset/API paths and Location headers; it does not replace the original Notes engine. `python run.py` still runs the original standalone server.
 
 The collection API uses Node native SQLite synchronously. With at most 24 objects per draft and a small local catalogue this keeps transaction ownership straightforward. No throughput or horizontally scaled deployment claim is made.
+
+## The front door
+
+`server/door.js` handles visits. A booking checks the places left and writes itself down in one transaction, so two can't both take the last one. The code is made of six letters, shown once, and stored only as a salted scrypt hash.
+
+Checking a ticket goes through two gates first. A pocket of tries for each address (a token bucket: five, then one back every ten seconds) answers 429 when it's empty. The desk itself checks one ticket at a time, lets 20 wait, and answers 503 at once to anyone past that. Both send `Retry-After`. The hashing happens on another thread, so the rest of the museum stays open while the desk is busy.

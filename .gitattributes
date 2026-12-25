@@ -2,7 +2,6 @@
 source/met/raw/* -text
 source/met/images/* -text
 source/met/UPSTREAM-* -text whitespace=-blank-at-eol,-blank-at-eof
-public/fonts/* -text
-public/fonts/*-OFL.txt whitespace=-blank-at-eol,-blank-at-eof
-docs/screenshots/* -text
-evidence/browser-*.json -text
+*.woff2 binary
+*.webp binary
+*OFL.txt -text -whitespace

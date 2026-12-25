@@ -12,9 +12,9 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-from portfolio.db import initialize, connect
-from portfolio.server import handler_for
-from portfolio.openapi import build_spec
+from notes.db import initialize, connect
+from notes.server import handler_for
+from notes.openapi import build_spec
 
 class RestTests(unittest.TestCase):
 
@@ -102,7 +102,7 @@ class RestTests(unittest.TestCase):
 
     def test_command_line_demo_exercises_protocol_and_cleans_up_its_note(self):
         before = self.request()[2]['total']
-        result = subprocess.run([sys.executable, '-m', 'portfolio.rest_client', '--base-url', self.url], cwd=Path(__file__).resolve().parents[1], env={**os.environ, 'PORTFOLIO_API_KEY': self.key}, capture_output=True, text=True, timeout=15)
+        result = subprocess.run([sys.executable, '-m', 'notes.rest_client', '--base-url', self.url], cwd=Path(__file__).resolve().parents[1], env={**os.environ, 'NOTES_API_KEY': self.key}, capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('HEAD /api/v1/notes/', result.stdout)
         self.assertIn(': 304', result.stdout)

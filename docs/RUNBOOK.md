@@ -23,15 +23,15 @@ Stop with Ctrl+C. The Node server closes its owned Python child. Do not delete a
 1. Open the editor in two independent tabs and load the same workspace.
 2. Change a caption in the first tab and save.
 3. Change a caption in the second tab and save. Its stale ETag produces 412 and retains the local draft.
-4. Reload that stale tab: its recovered draft still has its original precondition. Use **Discard draft & reload** to explicitly adopt the accepted version.
-5. Publish a saved draft. In history, **Retry last publication request** resends the original key/body/precondition; the existing publication is returned without another history row.
+4. Reload that stale tab: its recovered draft still has its original precondition. Use **Drop mine and use theirs** to explicitly adopt the accepted version.
+5. Publish a saved draft. In history, **Try again** resends the original key/body/precondition; the existing publication is returned without another history row.
 6. Save and publish a different ordering, then restore an earlier publication with a note. The history gains a new restoration row while the current editable draft stays unchanged.
 
-The API inspector displays actual requests from the current tab, including preconditions, idempotency keys, status, response and elapsed time. These are observed local request times, not controlled performance benchmarks.
+**Under the hood** shows actual requests from the current tab, including preconditions, idempotency keys, status, response and elapsed time. These are observed local request times, not controlled performance benchmarks.
 
 ## Original Notes workspace
 
-Set `PORTFOLIO_API_KEY` before starting the new server if you want to exercise `/legacy/`. Enter the same key in the Notes form. Without a configured key, that API deliberately returns 503. This environment variable is only for the preserved Notes API; the collection editor is a local single-user demonstration.
+Set `NOTES_API_KEY` before starting the new server if you want to exercise `/legacy/`. Enter the same key in the Notes form. Without a configured key, that API deliberately returns 503. This environment variable is only for the preserved Notes API; the collection editor is a local single-user demonstration.
 
 The unchanged original entry point remains available:
 
@@ -40,6 +40,15 @@ python run.py --port 8000 --database data/notes.db
 ```
 
 Its original OpenAPI contract is `/openapi.json` in standalone mode and `/legacy/openapi.json` through the gateway. The new collection contract is `/api/openapi`.
+
+## Crowding the ticket desk
+
+```text
+node door/load.mjs      # about 10 minutes; leave the computer alone while it runs
+node door/build.mjs     # pack door/index.html
+```
+
+It starts the real server twice, once with an endless line and once roped off at 20, and sends arrivals at random to each. Results go in `door/load.json`.
 
 ## Verification
 
@@ -60,7 +69,7 @@ The exporter uses an isolated temporary database. Its captions and publication n
 For a real browser-downloaded publication, compare it to the local database and source:
 
 ```text
-python scripts/verify_reference.py --download evidence/browser-publication.json --database .runtime/review.sqlite3 --output evidence/browser-download-verification.json
+python scripts/verify_reference.py --download path/to/collection-1.json --database .runtime/review.sqlite3 --output runtime/download-check.json
 ```
 
 Hosted CI runs the same data/API tests on Windows and Ubuntu, then a real Chromium workflow on Ubuntu 24.04 with Playwright 1.58.0. The hosted workflow exercises edit/save/publish/download, stale two-tab edits, session recovery, mobile width, dialog Escape and the legacy route. Actual local visual screenshots are captured separately in a local browser; no rendered mock screenshots are used.

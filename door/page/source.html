@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind the queue</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:500}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@BOLD@@);font-weight:900}
+:root{--wall:#f36a1d;--dark:#141414;--gold:#e2ae3b;--sea:#0e6e78;--pink:#ff9ec0;--side:max(18px,calc(50vw - 620px))}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--dark);background:var(--wall);font:500 18px/1.55 Text,sans-serif}
+h1,h2{font-family:Show,sans-serif;font-weight:400;line-height:.98;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(50px,9.2vw,130px)}
+h2{font-size:clamp(34px,4.6vw,62px)}
+p{margin:0;max-width:60ch}
+b{font-weight:900}
+:focus-visible{outline:4px solid var(--dark);outline-offset:4px}
+#room{position:relative;padding:34px 0 0;overflow:hidden}
+.head{padding:0 var(--side);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+.head p{font-size:20px;font-weight:900;max-width:48ch}
+.art{display:flex;gap:26px;justify-content:flex-end;align-items:end}
+.art img{display:block;height:128px;width:auto;border:9px solid var(--gold);outline:3px solid #8d6516;box-shadow:0 0 0 14px #fff inset}
+#scene{display:block;width:100%;height:auto;margin-top:12px}
+.card{background:#fff;padding:18px 22px}
+.set{padding:0 var(--side);background:#fff}
+.bench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 60px;padding:26px 0 40px;align-items:center}
+label{font-weight:900;display:block}
+input[type=range]{width:100%;height:34px;accent-color:var(--wall);margin:4px 0 0}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--wall);vertical-align:-5px;margin:0 10px 0 0}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.now b{display:block;font:400 40px/1.05 Show}
+.now span{display:block;line-height:1.3;margin-top:4px}
+section{padding:60px var(--side)}
+section p{margin-top:16px;font-size:19px}
+.tested{background:var(--sea);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:46px;align-items:center;margin-top:22px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:900 16px Text}
+.fool{background:var(--pink)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px;max-width:940px}
+.duo b{display:block;font:400 62px/1.05 Show}
+.duo p{margin-top:6px}
+.code{background:#fff}
+.stub{display:inline-flex;margin-top:24px;background:var(--gold);font:400 clamp(28px,5vw,54px)/1 Show;letter-spacing:.12em;padding:24px 34px;-webkit-mask:radial-gradient(circle at 0 50%,#0000 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 15px,#000 16px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 15px,#000 16px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 15px,#000 16px) right/51% 100% no-repeat}
+.used{background:var(--dark);color:#fff}
+.used :focus-visible,.tested :focus-visible{outline-color:#fff}
+details{margin-top:22px;max-width:68ch}
+summary{cursor:pointer;font-weight:900;font-size:19px}
+a{color:inherit;font-weight:900}
+@media(max-width:900px){.head,.bench,.two{grid-template-columns:minmax(0,1fr)}.art{justify-content:flex-start;gap:20px;padding:0 9px}.art img{height:84px}}
+@media(max-width:560px){.duo{grid-template-columns:minmax(0,1fr)}.now{gap:12px}.now b{font-size:26px}.now span{font-size:16px}.art img:nth-child(n+4){display:none}}
+</style>
+</head>
+<body>
+<header id="room">
+<div class="head"><div><h1>Mind the queue</h1></div><div class="art">@@ART@@</div>
+<p>Every visitor’s ticket gets checked at the desk. Send more people in, and watch where it goes wrong.</p></div>
+<canvas id="scene" width="1600" height="404" role="img" aria-label="People in a museum, lining up at a ticket desk"></canvas>
+</header>
+<div class="set"><div class="bench">
+<div><label>People turning up<input id="level" type="range" min="10" max="150" value="92"></label><p id="busy"></p>
+<p><label><input id="rope" type="checkbox">Rope off the line at @@ROPE@@ people</label></p></div>
+<div class="now"><div><b id="mid"></b><span>a typical wait</span></div><div><b id="slow"></b><span>the unluckiest 1 in 100</span></div><div><b id="gone"></b><span>turned away</span></div></div>
+</div></div>
+<section class="tested">
+<h2>This desk is real</h2>
+<div class="two"><svg id="chart" viewBox="0 0 800 470" role="img"></svg><p id="charttext"></p></div>
+</section>
+<section class="fool">
+<h2>How to miss it</h2>
+<p id="fooltext"></p>
+<div class="duo"><div class="card"><b id="politeb"></b><p>said the test that waits its turn</p></div><div class="card"><b id="crowdb"></b><p>was what a real crowd got</p></div></div>
+</section>
+<section class="code">
+<h2>Can’t they just guess a code?</h2>
+<div class="stub" aria-hidden="true">KTXRWB</div>
+<p id="guesstext"></p>
+</section>
+<section class="used">
+<h2>Where this gets used</h2>
+<p>Ticket sites on the morning of a big sale, bank apps on payday, hospital lines, call centres and supermarket tills all bend the same way: fine, fine, fine, then suddenly awful. So people who run them plan for how busy they’ll be, turn some away early rather than keep everyone waiting, and test with a crowd that doesn’t take turns.</p>
+<details><summary>Good to know</summary>
+<p id="how"></p>
+<p>Checking a code is slow on purpose. It’s scrambled a thousand times over, so if somebody stole the list, it would be no use to them.</p>
+<p>Tries are counted by address. Somebody with a thousand computers gets a thousand pockets, which is what the rope is for.</p>
+<p>The people in the picture come and go at random, the same way the ones in the test did. The numbers beside it come from letting 20,000 of them through.</p>
+<p>Everything was measured on one small computer with two processors, one for the desk and one for the crowd. Yours will give other numbers and the same shape.</p>
+<p>Pictures on the wall: The Metropolitan Museum of Art, Open Access (CC0). Fonts: Dela Gothic One and Zen Kaku Gothic New, OFL.</p>
+</details>
+</section>
+<script>
+const DATA = @@DATA@@;
+@@CODE@@
+</script>
+</body>
+</html>

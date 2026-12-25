@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Notes</title>
+    <link rel="stylesheet" href="/rest.css" />
+    <script src="/rest_transport.js" defer></script>
+    <script src="/text_file.js" defer></script>
+    <script src="/rest_collection.js" defer></script>
+    <script src="/rest.js" defer></script>
+  </head>
+  <body data-app="rest">
+    <header>
+      <a class="brand" href="/">Notes</a>
+      <nav>
+        <button id="history-open">What you’ve sent</button
+        ><a href="/openapi.json" target="_blank" rel="noopener"
+          >Everything it can do</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="source" aria-label="Ask">
+        <div class="request-bar">
+          <label
+            >Do what?<select id="operation">
+              <option value="list">List the notes (GET)</option>
+              <option value="create">Write one (POST)</option>
+              <option value="get">Read one (GET)</option>
+              <option value="head">Check on one (HEAD)</option>
+              <option value="replace">Swap one for another (PUT)</option>
+              <option value="update">Change part of one (PATCH)</option>
+              <option value="delete">Throw one away (DELETE)</option>
+            </select></label
+          ><button id="run" class="primary">Send request</button
+          ><button id="cancel-request" hidden>Stop</button>
+        </div>
+        <div class="composer">
+          <aside class="request-settings">
+            <label
+              >Key<input
+                id="key"
+                type="password"
+                autocomplete="off"
+                placeholder="NOTES_API_KEY, from when you started it" /></label
+            ><label id="id-label"
+              >Which note<input id="note-id" placeholder="Write or pick one"
+            /></label>
+            <details id="filters" class="secondary-options">
+              <summary>Narrow it down</summary>
+              <div class="split">
+                <label
+                  >Page<input
+                    id="page"
+                    type="number"
+                    min="1"
+                    max="100000"
+                    value="1" /></label
+                ><label
+                  >How many<input
+                    id="page-size"
+                    type="number"
+                    min="1"
+                    max="100"
+                    value="10"
+                /></label>
+              </div>
+              <label
+                >Status<select id="status-filter">
+                  <option value="">All</option>
+                  <option>draft</option>
+                  <option>published</option>
+                </select></label
+              ><label
+                >Look for<input id="query" maxlength="200"
+              /></label>
+            </details>
+            <label id="read-etag-label"
+              >Only if it’s changed since<input
+                id="read-etag"
+                maxlength="8192"
+                placeholder="ETag" /></label
+            ><label id="etag-label"
+              >Only if it’s still<input
+                id="etag"
+                placeholder="ETag, from reading it first" /></label
+            ><label id="idem-label"
+              >So it can’t happen twice<input
+                id="idem"
+                placeholder="Any long random word"
+            /></label>
+            <p class="hint">
+              Your key is forgotten when you close the page. To change or throw away a note, read it
+              first.
+            </p>
+          </aside>
+          <div class="request-editor">
+            <div class="editor-heading">
+              <h1>What to send</h1>
+              <button id="sample">An example</button>
+            </div>
+            <label id="body-label"
+              >JSON<textarea id="body" spellcheck="false"></textarea>
+            </label>
+            <div id="body-empty">Nothing to send for this one</div>
+          </div>
+        </div>
+        <p id="delete-warning" hidden>
+          This throws the note away for good.
+        </p>
+        <div id="notice" role="status" aria-live="polite"></div>
+      </section>
+      <section class="results" aria-label="Answer">
+        <div class="response-heading">
+          <h2>What came back</h2>
+          <div id="summary" class="stats"></div>
+        </div>
+        <p id="request-caption" class="response-caption">Nothing yet.</p>
+        <div class="response-layout">
+          <div class="response-content">
+            <div class="response-tools">
+              <h3>Answer</h3>
+              <button id="copy-response" disabled>Copy it</button>
+            </div>
+            <pre id="response">Nothing yet.</pre>
+            <div id="notes"></div>
+          </div>
+          <aside class="response-meta">
+            <h3>Along with it</h3>
+            <pre id="headers">Nothing yet.</pre>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <dialog id="history-dialog">
+      <div class="dialog-heading">
+        <h2>What you’ve sent</h2>
+        <button id="history-close" aria-label="Close">×</button>
+      </div>
+      <div id="history-mount"></div>
+    </dialog>
+  </body>
+</html>

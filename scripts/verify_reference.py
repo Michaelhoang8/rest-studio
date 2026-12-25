@@ -68,7 +68,7 @@ def verify_source():
         requested == accounted and len(accounted) == manifest["unique_requested"] == 80
     )
     assert len(records) == 64
-    for filename in ["docs/fonts.json", "docs/attribution.json"]:
+    for filename in ["docs/attribution.json"]:
         for entry in json.loads((ROOT / filename).read_bytes()):
             assert digest((ROOT / entry["file"]).read_bytes()) == entry["sha256"]
     return digest(raw_manifest), records, image_bytes

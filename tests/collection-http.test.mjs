@@ -51,7 +51,7 @@ async function fixture(t, legacy = false) {
   const store = new CollectionStore(join(dir, "store.db"), source);
   let child;
   if (legacy) {
-    process.env.PORTFOLIO_API_KEY = "test-legacy-key";
+    process.env.NOTES_API_KEY = "test-legacy-key";
     child = await startLegacy(resolve("."), join(dir, "notes.db"));
   }
   const server = makeServer(store, resolve("."), {

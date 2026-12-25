@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "start": "node server/main.js",
-    "test": "node --test tests/*.test.cjs tests/*.test.mjs",
+    "test": "node --test tests/*.test.cjs tests/*.test.mjs door/door.test.mjs",
     "format": "prettier --write server web scripts/*.mjs tests/*.mjs *.json *.md docs/*.md",
     "format:check": "prettier --check server web scripts/*.mjs tests/*.mjs *.json *.md docs/*.md"
   },

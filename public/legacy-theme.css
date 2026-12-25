@@ -1,120 +1,133 @@
 @font-face {
-  font-family: Karla;
-  src: url("/fonts/karla.ttf");
+  font-family: Show;
+  src: url("/fonts/Show.woff2");
 }
 @font-face {
-  font-family: Bodoni Moda;
-  src: url("/fonts/bodonimoda.ttf");
+  font-family: Text;
+  src: url("/fonts/Text500.woff2");
+  font-weight: 500;
+}
+@font-face {
+  font-family: Text;
+  src: url("/fonts/Text900.woff2");
+  font-weight: 900;
 }
 html {
-  color-scheme: dark;
-  font-family: Karla, sans-serif;
-  font-size: 16px;
-  --muted: #c4b9ad;
-  --line: #62574a;
+  color-scheme: light;
+  background: #f36a1d !important;
+}
+main select {
+  height: auto !important;
+  min-height: 46px;
+  padding: 8px 10px !important;
+}
+h1,
+h2,
+h3 {
+  font-size: 21px !important;
+}
+body > header a {
+  font-size: 16px !important;
+  font-weight: 900 !important;
+}
+#body-empty {
+  font: 500 16px Text !important;
+}
+body,
+body * {
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 body {
-  background: #1d1b19 !important;
-  color: #eee8df !important;
-  font-family: Karla, sans-serif !important;
-  font-size: 16px;
+  background: #f36a1d !important;
+  color: #141414 !important;
+  font: 500 16px/1.5 Text, sans-serif !important;
 }
 h1,
 h2,
 h3,
 .brand {
-  font-family:
-    Bodoni Moda,
-    serif !important;
+  font-family: Show, sans-serif !important;
+  font-weight: 400 !important;
+  color: inherit !important;
 }
-button,
-input,
-textarea,
-select,
-table {
-  font-family: Karla, sans-serif !important;
-  font-size: 14px !important;
+body > header {
+  background: #141414 !important;
+  color: #fff !important;
+  border: 0 !important;
 }
-header,
-section,
-aside,
-dialog,
+body > header a,
+body > header a span,
+body > header button {
+  color: #fff !important;
+}
+body > header button {
+  background: none !important;
+  border-color: #fff !important;
+}
 .source,
-.response,
-.request-settings {
-  background: #24211e !important;
-  color: #eee8df !important;
-  border-color: #62574a !important;
+.results,
+dialog {
+  background: #fff !important;
+  border: 0 !important;
+  color: #141414 !important;
 }
-input,
-textarea,
-select,
-pre,
-code {
-  background: #171513 !important;
-  color: #eee8df !important;
+.results {
+  margin-top: 20px !important;
 }
-button {
-  color: #eee8df !important;
-  border-color: #7d6d5c !important;
-}
-button.primary {
-  background: #694c39 !important;
-}
-label,
-p,
-td,
-th,
-small {
+.source *,
+.results * {
   color: inherit;
 }
-a {
-  color: #e7b394 !important;
+label,
+summary,
+th,
+button {
+  font-weight: 900 !important;
+  font-family: Text, sans-serif !important;
+  font-size: 16px !important;
 }
-.brand span,
-.hint,
-.stat small,
-.response-caption,
+main button,
+dialog button,
+main input,
+main select,
+main textarea,
+dialog textarea {
+  background: #fff !important;
+  color: #141414 !important;
+  border: 3px solid #141414 !important;
+}
+main input,
+main select,
+main textarea {
+  font: 500 16px/1.4 Text, sans-serif !important;
+}
+main .primary {
+  background: #141414 !important;
+  color: #fff !important;
+}
+aside,
+.request-settings,
+.request-bar,
+.request-editor,
 .response-meta,
-.response-tools,
-.note small,
-.response-pagination,
-.extension-report h3,
-summary,
-#body-empty,
-#headers,
-#import-feedback {
-  color: #c4b9ad !important;
+.response-content,
+.response-heading {
+  background: #fff !important;
+  border-color: #141414 !important;
 }
-.brand span,
-nav,
-.request-settings label,
-summary,
-#notice,
-#body-empty,
-.note strong {
-  font-family: Karla, sans-serif;
-  font-size: 14px;
+pre {
+  background: #f1f1f1 !important;
+  color: #141414 !important;
+  border: 0 !important;
+  font-size: 15px !important;
 }
 .hint,
-.stat small,
-.stat strong,
-.response-caption,
-.note small,
-.response-pagination,
-#headers,
-#import-feedback,
-#delete-warning {
-  font-size: 12px;
+.response-caption {
+  color: #141414 !important;
+  font-size: 16px !important;
 }
-h1,
-h3 {
-  font-size: 16px;
-}
-h2 {
-  font-size: 18px;
-}
-input::placeholder,
-textarea::placeholder {
-  color: #b7aa9c;
+:focus-visible {
+  outline: 4px solid #0e6e78 !important;
+  outline-offset: 3px;
 }

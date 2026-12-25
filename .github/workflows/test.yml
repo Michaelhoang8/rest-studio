@@ -1,4 +1,4 @@
-name: Collection API and source verification
+name: Checks
 on: [push, pull_request]
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: npm run build
       - run: npm test
+        shell: bash
       - run: node scripts/export_reference.mjs
       - run: python scripts/verify_reference.py
       - run: python -m unittest discover -s tests -v
@@ -56,5 +57,5 @@ jobs:
         with:
           name: actual-browser-workflow
           path: |
-            evidence/browser-ci.json
-            evidence/ci-publication.json
+            runtime/browser-ci.json
+            runtime/ci-publication.json

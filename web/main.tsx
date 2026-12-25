@@ -63,7 +63,6 @@ class ApiError extends Error {
   }
 }
 const copy = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
-const short = (hash: string) => hash.slice(0, 16);
 function Modal({
   title,
   children,
@@ -85,12 +84,129 @@ function Modal({
     <dialog ref={ref} className={wide ? "wide" : ""} onCancel={onClose}>
       <header className="dialog-header">
         <h2>{title}</h2>
-        <button onClick={onClose} aria-label="Close dialog">
+        <button onClick={onClose} aria-label="Close">
           Close
         </button>
       </header>
       {children}
     </dialog>
+  );
+}
+type Slot = { time: string; left: number };
+type Ticket = { visit: number; code: string; time: string; people: number };
+function Visit() {
+  const [day, setDay] = useState(() =>
+    new Date(Date.now() + 86_400_000).toLocaleDateString("en-CA"),
+  );
+  const [slots, setSlots] = useState<Slot[]>([]),
+    [people, setPeople] = useState(2),
+    [ticket, setTicket] = useState<Ticket | null>(null),
+    [said, setSaid] = useState(""),
+    [busy, setBusy] = useState(false);
+  const load = async (signal?: AbortSignal) => {
+    const response = await fetch(`/api/visits?day=${day}`, { signal });
+    const body = await response.json();
+    if (response.ok) setSlots(body.times);
+    else setSaid(body.error);
+  };
+  useEffect(() => {
+    const stop = new AbortController();
+    setSaid("");
+    load(stop.signal).catch(() => {
+      if (!stop.signal.aborted) setSaid("Can’t reach the ticket desk");
+    });
+    return () => stop.abort();
+  }, [day]);
+  async function book(time: string) {
+    setBusy(true);
+    setSaid("");
+    try {
+      const response = await fetch("/api/visits", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": crypto.randomUUID(),
+        },
+        body: JSON.stringify({ day, time, people }),
+      });
+      const body = await response.json();
+      if (response.ok) setTicket(body);
+      else setSaid(body.error);
+      await load();
+    } catch {
+      setSaid("Can’t reach the ticket desk");
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function arrive() {
+    if (!ticket) return;
+    const response = await fetch("/api/visits/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visit: ticket.visit, code: ticket.code }),
+    });
+    const body = await response.json();
+    setSaid(
+      !response.ok
+        ? body.error
+        : body.alreadyIn
+          ? "You’re in already"
+          : "In you go",
+    );
+  }
+  return (
+    <section className="visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Come and see it</h2>
+      <p>Free, but pick a time. 40 people every half hour.</p>
+      <div className="visit-set">
+        <label>
+          Day
+          <input
+            type="date"
+            value={day}
+            onChange={(e) => e.target.value && setDay(e.target.value)}
+          />
+        </label>
+        <label>
+          People
+          <input
+            type="number"
+            min={1}
+            max={6}
+            value={people}
+            onChange={(e) => setPeople(Number(e.target.value))}
+          />
+        </label>
+      </div>
+      <div className="times">
+        {slots.map((slot) => (
+          <button
+            key={slot.time}
+            disabled={busy || slot.left < people}
+            onClick={() => book(slot.time)}
+          >
+            <b>{slot.time}</b>
+            <span>{slot.left ? `${slot.left} left` : "Full"}</span>
+          </button>
+        ))}
+      </div>
+      <p role="status" className="said">
+        {said}
+      </p>
+      {ticket && (
+        <div className="ticket">
+          <div>
+            <span>
+              Visit {ticket.visit}, {ticket.time}, {ticket.people}{" "}
+              {ticket.people === 1 ? "person" : "people"}
+            </span>
+            <b>{ticket.code}</b>
+          </div>
+          <button onClick={arrive}>Show it at the desk</button>
+        </div>
+      )}
+    </section>
   );
 }
 function App() {
@@ -324,7 +440,7 @@ function App() {
       setContent(copy(result.content));
       setConflict(false);
       setRestored(false);
-      setNotice(`Draft ${result.draftRevision} saved.`);
+      setNotice("Saved");
     });
   }
   async function reload() {
@@ -341,7 +457,7 @@ function App() {
       setConflict(false);
       setRestored(false);
       setRetry(null);
-      setNotice("Accepted workspace loaded.");
+      setNotice("Here’s the saved one");
     });
   }
   async function publish(restoreId?: number) {
@@ -372,7 +488,9 @@ function App() {
       setNote("");
       setConflict(false);
       setNotice(
-        `Publication ${result.publication.id} ${result.replayed ? "replayed without another publication" : "accepted"}.`,
+        result.replayed
+          ? "That one had already gone up"
+          : `Version ${result.publication.id} is up on the wall`,
       );
     });
   }
@@ -390,17 +508,18 @@ function App() {
     <>
       <header className="topbar">
         <a className="brand" href="/">
-          REST Studio
+          Put on a show
         </a>
-        <nav aria-label="Workspace">
+        <nav aria-label="Pages">
           <a href="/" aria-current={!gallery ? "page" : undefined}>
-            Collection
+            Hang it
           </a>
           <a href="/gallery" aria-current={gallery ? "page" : undefined}>
-            Public gallery
+            See it
           </a>
+          <a href="/queue">Mind the queue</a>
         </nav>
-        <button onClick={() => setModal("api")}>API inspector</button>
+        <button onClick={() => setModal("api")}>Under the hood</button>
       </header>
       {(error || notice || restored || conflict) && (
         <div
@@ -411,12 +530,12 @@ function App() {
             {error ||
               notice ||
               (conflict
-                ? "A saved draft was recovered against an older workspace. Review it before reloading."
-                : "Unsaved draft recovered in this tab.")}
+                ? "Somebody saved a newer version while you were working. Yours is still here. Look it over before you drop it."
+                : "Here’s what you were working on. It isn’t saved yet.")}
           </span>
           {conflict && (
             <button disabled={busy} onClick={reload}>
-              Discard draft & reload
+              Drop mine and use theirs
             </button>
           )}
         </div>
@@ -426,16 +545,13 @@ function App() {
           {publication ? (
             <>
               <div className="gallery-title">
-                <span className="eyebrow">
-                  Published collection · Revision {publication.id}
-                </span>
                 <h1>{publication.content.title}</h1>
                 {publication.content.introduction && (
                   <p>{publication.content.introduction}</p>
                 )}
-                <span className="meta">
-                  The Metropolitan Museum of Art · Public-domain objects
-                </span>
+                <p className="meta">
+                  Everything here is from The Metropolitan Museum of Art.
+                </p>
               </div>
               <div className="gallery-grid">
                 {publication.content.items.map((i, index) => {
@@ -452,7 +568,7 @@ function App() {
                             setSelected(r.id);
                             setModal("source");
                           }}
-                          aria-label={`Inspect ${r.title}, object ${r.id}`}
+                          aria-label={`More about ${r.title}`}
                         >
                           {artwork(r, i.alt)}
                         </button>
@@ -460,7 +576,7 @@ function App() {
                           <h2>{r.title}</h2>
                           <p>{r.artist || r.culture || r.department}</p>
                           <p>
-                            {r.date} · {r.medium}
+                            {r.date}. {r.medium}
                           </p>
                           {i.caption && (
                             <p className="authored-caption">{i.caption}</p>
@@ -472,7 +588,7 @@ function App() {
                               setModal("source");
                             }}
                           >
-                            Object record
+                            More about it
                           </button>
                         </div>
                       </article>
@@ -481,41 +597,35 @@ function App() {
                 })}
               </div>
               <footer className="gallery-footer">
-                <span>
-                  Immutable publication {publication.id} ·{" "}
-                  {short(publication.contentHash)}
-                </span>
+                <span>Version {publication.id}</span>
                 <a
                   href={`/api/public/publications/${publication.id}?download=1`}
                   download={`collection-${publication.id}.json`}
                 >
-                  Download publication JSON
+                  Save this version
                 </a>
               </footer>
+              <Visit />
             </>
           ) : (
             <div className="empty">
-              <h1>No published collection</h1>
-              <p>Save and publish a collection from the editor.</p>
-              <a href="/">Open collection editor</a>
+              <h1>Nothing’s up yet</h1>
+              <p>Hang something first, then open the doors.</p>
+              <a href="/">Hang a show</a>
             </div>
           )}
         </main>
       ) : !content || !workspace ? (
         <main className="empty">
-          <h1>{error ? "Collection unavailable" : "Loading collection"}</h1>
-          <p>
-            {error
-              ? "Check the local server and verified source snapshot."
-              : "Reading the saved workspace."}
-          </p>
+          <h1>{error ? "Can’t get in" : "Unlocking"}</h1>
+          <p>{error ? "Is the server running?" : "One second."}</p>
         </main>
       ) : (
         <main className="editor">
           <aside className="sequence">
             <div className="sequence-heading">
-              <h2>Object sequence</h2>
-              <span>{content.items.length} / 24</span>
+              <h2>On the wall</h2>
+              <span>{content.items.length} of 24</span>
             </div>
             <ol>
               {content.items.map((i, index) => {
@@ -548,38 +658,32 @@ function App() {
                 setModal("library");
               }}
             >
-              Add an object
+              Add something
             </button>
             <div className="sequence-footer">
               <button onClick={() => setModal("history")}>
-                Publication history <span>{history.length}</span>
+                Past versions <span>{history.length}</span>
               </button>
               <button onClick={() => setModal("provenance")}>
-                Source snapshot
+                Where it’s all from
               </button>
-              <a href="/legacy/">Notes API workspace</a>
+              <a href="/legacy/">Notes</a>
             </div>
           </aside>
           <section className="canvas">
             <div className="canvas-top">
               <div>
-                <span className="eyebrow">
-                  Editable collection · Draft {workspace.draftRevision}
-                </span>
                 <h1>{content.title}</h1>
                 <span className="meta">
-                  {dirty
-                    ? "Unsaved changes"
-                    : `Saved · Workspace ${workspace.version}`}{" "}
-                  ·{" "}
+                  {dirty ? "Not saved yet. " : "Saved. "}
                   {workspace.publicationId
-                    ? `Published ${workspace.publicationId}`
-                    : "Unpublished"}
+                    ? `Version ${workspace.publicationId} is on show.`
+                    : "Nobody can see it yet."}
                 </span>
               </div>
               <div className="save-actions">
                 <button onClick={save} disabled={busy || !dirty || conflict}>
-                  Save draft
+                  Save
                 </button>
                 <button
                   className="primary"
@@ -589,7 +693,7 @@ function App() {
                   }}
                   disabled={busy || dirty || conflict}
                 >
-                  Publish
+                  Open the doors
                 </button>
               </div>
             </div>
@@ -602,20 +706,18 @@ function App() {
                     <p>
                       {object.artist || object.culture || object.department}
                     </p>
-                    <span className="meta">
-                      {object.date} · Object {object.id}
-                    </span>
+                    <span className="meta">{object.date}</span>
                   </div>
                   <button onClick={() => setModal("source")}>
-                    Source record
+                    More about it
                   </button>
                 </div>
               </>
             )}
             <details className="collection-settings">
-              <summary>Collection title & introduction</summary>
+              <summary>Name of the show</summary>
               <label>
-                Title
+                Name
                 <input
                   maxLength={100}
                   value={content.title}
@@ -626,7 +728,7 @@ function App() {
                 />
               </label>
               <label>
-                Introduction <span>Optional, authored text</span>
+                A few words by the door <span>if you like</span>
                 <textarea
                   maxLength={600}
                   value={content.introduction}
@@ -642,13 +744,10 @@ function App() {
             {item && object && (
               <>
                 <div className="object-editor-heading">
-                  <h2>Object presentation</h2>
-                  <span className="meta">
-                    Changes affect this collection only
-                  </span>
+                  <h2>The card beside it</h2>
                 </div>
                 <label>
-                  Image description
+                  For people who can’t see it
                   <textarea
                     value={item.alt}
                     maxLength={300}
@@ -657,7 +756,7 @@ function App() {
                   />
                 </label>
                 <label>
-                  Caption <span>Optional, authored text</span>
+                  What the card says <span>if you like</span>
                   <textarea
                     className="caption-input"
                     value={item.caption}
@@ -693,14 +792,13 @@ function App() {
                     setSelected(items[0].objectId);
                   }}
                 >
-                  Remove from collection
+                  Take it down
                 </button>
                 <div className="rights">
-                  <span className="eyebrow">Source rights</span>
-                  <p>Public domain · CC0</p>
+                  <p>Free for anyone to use.</p>
                   <p className="meta">{object.credit}</p>
                   <a href={object.objectURL} target="_blank" rel="noreferrer">
-                    View at The Met
+                    See it at The Met
                   </a>
                 </div>
               </>
@@ -709,20 +807,18 @@ function App() {
         </main>
       )}
       {modal === "library" && (
-        <Modal title="Add an object" wide onClose={() => setModal("")}>
+        <Modal title="Add something" wide onClose={() => setModal("")}>
           <div className="library-filter">
             <label>
-              Search verified objects
+              Look for
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Title, maker, medium or object ID"
+                placeholder="blue, silver, 1890"
               />
             </label>
-            <span className="meta">
-              {catalog.length} eligible source objects
-            </span>
+            <span className="meta">{catalog.length} to choose from</span>
           </div>
           <div className="library-grid">
             {catalog
@@ -762,7 +858,7 @@ function App() {
                     {artwork(r, "")}
                     <strong>{r.title}</strong>
                     <span>{r.date}</span>
-                    <small>{included ? "In collection" : r.medium}</small>
+                    <small>{included ? "On the wall already" : r.medium}</small>
                   </button>
                 );
               })}
@@ -770,21 +866,21 @@ function App() {
         </Modal>
       )}
       {modal === "source" && object && (
-        <Modal title={`Object ${object.id}`} onClose={() => setModal("")}>
+        <Modal title="More about it" onClose={() => setModal("")}>
           <div className="source-detail">
             {artwork(object, object.title)}
             <h3>{object.title}</h3>
             <dl>
               {[
-                ["Maker", object.artist || "Not supplied"],
+                ["Made by", object.artist || "Nobody knows"],
                 ["Date", object.date],
-                ["Medium", object.medium],
-                ["Dimensions", object.dimensions],
-                ["Credit", object.credit],
-                ["Accession", object.accession],
-                ["Image rights", "isPublicDomain: true · CC0"],
-                ["Metadata SHA-256", object.metadataSha256],
-                ["Image SHA-256", object.imageSha256],
+                ["Made of", object.medium],
+                ["Size", object.dimensions],
+                ["Given by", object.credit],
+                ["Museum number", object.accession],
+                ["Who can use it", "Anyone (CC0)"],
+                ["Fingerprint of the record", object.metadataSha256],
+                ["Fingerprint of the photo", object.imageSha256],
               ].map(([k, v]) => (
                 <React.Fragment key={k}>
                   <dt>{k}</dt>
@@ -794,29 +890,25 @@ function App() {
             </dl>
             <div className="link-row">
               <a href={object.objectURL} target="_blank" rel="noreferrer">
-                Publisher record
+                See it at The Met
               </a>
-              <a href={`/api/source/${object.id}`}>
-                Download exact source JSON
-              </a>
+              <a href={`/api/source/${object.id}`}>Save the museum’s record</a>
             </div>
             <p className="meta">
-              Museum metadata and image bytes are retained unchanged. Captions
-              and collection ordering are authored separately.
+              The museum’s photo and record are kept exactly as they came.
             </p>
           </div>
         </Modal>
       )}
       {modal === "publish" && (
-        <Modal title="Publish collection" onClose={() => setModal("")}>
+        <Modal title="Open the doors" onClose={() => setModal("")}>
           <div className="dialog-body">
             <p>
-              {content!.items.length} objects from saved draft{" "}
-              {workspace!.draftRevision}. This creates a permanent revision and
-              updates the public gallery.
+              {content!.items.length} things go on show for everyone. This
+              version is kept for good, so you can always come back to it.
             </p>
             <label>
-              Publication note
+              Note to yourself
               <textarea
                 value={note}
                 maxLength={300}
@@ -828,42 +920,42 @@ function App() {
               disabled={busy || !note.trim()}
               onClick={() => publish()}
             >
-              Publish saved draft
+              Open the doors
             </button>
             {retry && (
               <button disabled={busy} onClick={() => executePublication(retry)}>
-                Retry last publication request
+                Try again
               </button>
             )}
           </div>
         </Modal>
       )}
       {modal === "history" && (
-        <Modal title="Publication history" onClose={() => setModal("")}>
+        <Modal title="Past versions" onClose={() => setModal("")}>
           <div className="dialog-body">
             <p className="meta">
-              Restoring creates a new publication. The editable draft stays
-              unchanged.
+              Bringing one back puts it up as a new version. What you’re working
+              on now stays as it is.
             </p>
             <label>
-              Restoration note
+              Note to yourself
               <textarea
                 value={note}
                 maxLength={300}
                 onChange={(e) => setNote(e.target.value)}
               />
             </label>
-            {history.length === 0 && <p>No publications yet.</p>}
+            {history.length === 0 && <p>None yet.</p>}
             <ol className="history">
               {history.map((p) => (
                 <li key={p.id}>
                   <div>
-                    <strong>Publication {p.id}</strong>
+                    <strong>Version {p.id}</strong>
                     <span>
                       {p.kind === "rollback"
-                        ? `Restored publication ${p.restoredFrom}`
-                        : `Draft ${p.draftRevision}`}{" "}
-                      · {new Date(p.createdAt).toLocaleString()}
+                        ? `Version ${p.restoredFrom} again. `
+                        : ""}
+                      {new Date(p.createdAt).toLocaleString()}
                     </span>
                     <p>{p.note}</p>
                   </div>
@@ -872,7 +964,7 @@ function App() {
                       href={`/api/public/publications/${p.id}?download=1`}
                       download={`collection-${p.id}.json`}
                     >
-                      JSON
+                      Save it
                     </a>
                     <button
                       disabled={
@@ -882,7 +974,7 @@ function App() {
                       }
                       onClick={() => publish(p.id)}
                     >
-                      Restore
+                      Bring it back
                     </button>
                   </div>
                 </li>
@@ -890,22 +982,22 @@ function App() {
             </ol>
             {retry && (
               <button disabled={busy} onClick={() => executePublication(retry)}>
-                Retry last publication request
+                Try again
               </button>
             )}
           </div>
         </Modal>
       )}
       {modal === "api" && (
-        <Modal title="API inspector" wide onClose={() => setModal("")}>
+        <Modal title="Under the hood" wide onClose={() => setModal("")}>
           <div className="dialog-body">
             <p className="meta">
-              Actual requests from this tab. Publication retries retain their
-              original key, body and precondition.
+              Every time this page asks the server for something, it shows up
+              here.
             </p>
             <p>
               <a href="/api/openapi" target="_blank" rel="noreferrer">
-                Collection OpenAPI contract
+                Everything the server can do (OpenAPI)
               </a>
             </p>
             <div className="api-traces">
@@ -916,7 +1008,7 @@ function App() {
                       {trace.method} {trace.path}
                     </code>
                     <span>
-                      {trace.status} · {trace.milliseconds} ms
+                      {trace.status}, {trace.milliseconds} ms
                     </span>
                   </summary>
                   <dl>
@@ -942,35 +1034,30 @@ function App() {
         </Modal>
       )}
       {modal === "provenance" && (
-        <Modal title="Source snapshot" onClose={() => setModal("")}>
+        <Modal title="Where it’s all from" onClose={() => setModal("")}>
           <div className="dialog-body">
             <h3>The Metropolitan Museum of Art</h3>
             <p>
-              64 eligible objects from 80 requested IDs: the first 40 results
-              for each title query, “vase” and “bowl”. Sixteen records were
-              excluded.
-            </p>
-            <p>
-              Retained metadata and public-domain JPEGs are verified before
-              startup. This bounded selection is not a census of the museum
-              collection.
+              64 things from the museum’s open collection: what came up first
+              for “vase” and “bowl”. Sixteen more were left out because their
+              photos aren’t free to use.
             </p>
             <dl>
-              <dt>Snapshot SHA-256</dt>
+              <dt>Fingerprint</dt>
               <dd>{workspace?.sourceHash}</dd>
-              <dt>License</dt>
-              <dd>CC0-1.0 for eligible source records and images</dd>
+              <dt>Who can use it</dt>
+              <dd>Anyone (CC0)</dd>
             </dl>
             <div className="link-row">
               <a href="/api/source" download="met-snapshot.json">
-                Download manifest
+                Save the full list
               </a>
               <a
                 href="https://www.metmuseum.org/hubs/open-access"
                 target="_blank"
                 rel="noreferrer"
               >
-                Open Access policy
+                The Met’s rules
               </a>
             </div>
           </div>

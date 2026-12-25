@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "REST Studio collection publishing",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Local-only museum collection editor. No production identity service. Public reads contain only published content. Original Notes contract is /legacy/openapi.json."
   },
   "servers": [
@@ -311,6 +311,124 @@
           },
           "428": {
             "description": "Missing If-Match"
+          }
+        }
+      }
+    },
+    "/api/visits": {
+      "get": {
+        "summary": "Places left at every time on one day",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Every time and how many places are left"
+          },
+          "422": {
+            "description": "Not a real day"
+          }
+        }
+      },
+      "post": {
+        "summary": "Book free tickets. The code is only shown once.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 100
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["day", "time", "people"],
+                "properties": {
+                  "day": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "time": {
+                    "type": "string",
+                    "example": "10:30"
+                  },
+                  "people": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Visit number and code"
+          },
+          "409": {
+            "description": "Full, or booked already"
+          },
+          "422": {
+            "description": "Something wrong with the booking"
+          }
+        }
+      }
+    },
+    "/api/visits/check": {
+      "post": {
+        "summary": "Show a ticket at the desk",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["visit", "code"],
+                "properties": {
+                  "visit": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 32
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "In you go"
+          },
+          "404": {
+            "description": "No ticket like that"
+          },
+          "429": {
+            "description": "Too many tries. See Retry-After."
+          },
+          "503": {
+            "description": "The line is full. See Retry-After."
           }
         }
       }

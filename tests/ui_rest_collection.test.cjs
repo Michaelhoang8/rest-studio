@@ -1,8 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {parse}=require('../portfolio/static/rest_collection.js');
+const {parse}=require('../notes/static/rest_collection.js');
 const id='12345678-1234-1234-1234-123456789abc';
-const collection=requests=>JSON.stringify({format:'portfolio-lab-request-collection-v1',requests});
+const collection=requests=>JSON.stringify({format:'notes-request-collection-v1',requests});
 test('request collections reconstruct list filters and every supported operation',()=>{
  const entries=[{method:'GET',path:'/api/v1/notes?page=3&page_size=25&status=published&q=hello%20%26%20world'},
  {method:'POST',path:'/api/v1/notes',headers:{'Content-Type':'application/json','Idempotency-Key':'same-operation'},body:'{"title":"Draft"}'},

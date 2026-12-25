@@ -4,13 +4,21 @@ import { resolve, extname } from "node:path";
 import { TextDecoder } from "node:util";
 import { Problem, parseJSON, hash, matchesReadTag } from "./contracts.js";
 import { proxyLegacy } from "./legacy.js";
+import { Door } from "./door.js";
 
 export function makeServer(
   store,
   root,
-  { legacyPort, bodyDeadline = 5000, legacyResponseDeadline = 10000 } = {},
+  {
+    legacyPort,
+    bodyDeadline = 5000,
+    legacyResponseDeadline = 10000,
+    maxConnections = 24,
+    door: doorRules,
+  } = {},
 ) {
   const source = store.source;
+  const door = new Door(store.db, doorRules);
   const send = (res, status, value, headers = {}) => {
     const bytes = Buffer.isBuffer(value)
       ? value
@@ -66,9 +74,13 @@ export function makeServer(
       });
     });
   const server = createServer({ maxHeaderSize: 16384 }, async (req, res) => {
+    const queue = req.url === "/queue";
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      // The queue page is one closed file: everything it needs is inside it, and it can't fetch anything.
+      queue
+        ? "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; frame-ancestors 'none'"
+        : "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
     );
     res.setHeader("Referrer-Policy", "no-referrer");
     try {
@@ -118,6 +130,12 @@ export function makeServer(
           }
           send(res, 200, value, tag ? { ETag: tag } : {});
         };
+        if (queue) {
+          send(res, 200, readFileSync(resolve(root, "door/index.html")), {
+            "Content-Type": "text/html; charset=utf-8",
+          });
+          return;
+        }
         if (path === "/api/catalog") {
           json({
             sourceHash: source.hash,
@@ -146,6 +164,11 @@ export function makeServer(
           const p = store.current();
           if (!p) throw new Problem(404, "No collection has been published");
           json(p, p.etag);
+          return;
+        }
+        if (path === "/api/visits") {
+          const day = url.searchParams.get("day");
+          json({ day, times: door.left(day) });
           return;
         }
         const publication =
@@ -200,7 +223,7 @@ export function makeServer(
             ".html": "text/html; charset=utf-8",
             ".js": "text/javascript; charset=utf-8",
             ".css": "text/css; charset=utf-8",
-            ".ttf": "font/ttf",
+            ".woff2": "font/woff2",
             ".txt": "text/plain; charset=utf-8",
           }[extname(full)] ?? "application/octet-stream";
         const bytes = readFileSync(full);
@@ -236,6 +259,15 @@ export function makeServer(
         });
         return;
       }
+      if (req.method === "POST" && path === "/api/visits") {
+        const visit = await door.book(data, req.headers["idempotency-key"]);
+        send(res, 201, visit);
+        return;
+      }
+      if (req.method === "POST" && path === "/api/visits/check") {
+        send(res, 200, await door.check(data, req.socket.remoteAddress));
+        return;
+      }
       throw new Problem(404, "Route not found");
     } catch (error) {
       if (res.headersSent) {
@@ -255,13 +287,15 @@ export function makeServer(
           error: status === 500 ? "Internal error" : error.message,
           ...(error.details ?? {}),
         },
-        { Connection: "close" },
+        error.details?.retryAfter
+          ? { "Retry-After": String(error.details.retryAfter) }
+          : { Connection: "close" },
       );
     }
   });
   server.requestTimeout = 10000;
   server.headersTimeout = 8000;
   server.keepAliveTimeout = 3000;
-  server.maxConnections = 24;
+  server.maxConnections = maxConnections;
   return server;
 }
